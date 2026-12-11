@@ -16,9 +16,10 @@ enum Nutrient {
 }
 
 class FoodPortion {
-  const FoodPortion._(this.id, this.unit, this.grams);
+  const FoodPortion._(this.id, this.amount, this.unit, this.grams);
 
   final int id;
+  final double amount;
   final String unit;
   final double grams;
 }
@@ -77,11 +78,15 @@ class CatalogFood extends FoodItem {
             ((row['portions'] as List?) ?? const []).map((portion) {
               final data = portion as Map<String, dynamic>;
               final grams = (data['grams'] as num).toDouble();
-              if (!FoodDiary.validPortion(grams)) {
+              final amount = (data['amount'] as num?)?.toDouble() ?? 1;
+              if (!FoodDiary.validPortion(grams) ||
+                  !amount.isFinite ||
+                  amount <= 0) {
                 throw const FormatException('Invalid catalog portion weight.');
               }
               return FoodPortion._(
                 data['id'] as int,
+                amount,
                 data['unit'] as String,
                 grams,
               );

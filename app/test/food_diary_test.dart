@@ -22,6 +22,43 @@ class _CatalogBundle extends CachingAssetBundle {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  testWidgets('Tamil okra search preserves the source half-cup weight', (
+    tester,
+  ) async {
+    final catalog = await tester.runAsync(
+      () => rootBundle.load('assets/sr_legacy_foods.json'),
+    );
+    final diary = FoodDiary();
+    final date = DateTime(2026, 12, 11);
+    await tester.pumpWidget(
+      DefaultAssetBundle(
+        bundle: _CatalogBundle(catalog!),
+        child: MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: FoodDiaryPage(date: date, diary: diary),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'வெண்டைக்காய்');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Boiled okra'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('FDC 169261'), findsOneWidget);
+    await tester.tap(find.text('0.5 cup slices · 80 g'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Log food'));
+    await tester.pumpAndSettle();
+    final entry = diary.entriesFor(date).single;
+    expect(entry.grams, 80);
+    expect(entry.amount(Nutrient.energyKcal), closeTo(17.6, 0.001));
+    expect(entry.food.portions.first.id, 84555);
+    expect(entry.food.portions.first.amount, 0.5);
+  });
+
   testWidgets(
     'repeat previews an earlier day and copies independent portions once',
     (tester) async {
@@ -84,7 +121,7 @@ void main() {
       final catalog = CatalogFood.decodeCatalog(
         await rootBundle.loadString('assets/sr_legacy_foods.json'),
       );
-      expect(catalog.map((food) => food.id).toSet(), hasLength(11));
+      expect(catalog.map((food) => food.id).toSet(), hasLength(23));
       final food = catalog.singleWhere((food) => food.id == 172437);
       expect(food.matches('துவரம் பருப்பு'), isTrue);
       expect(food.matches('RED GRAM'), isTrue);
@@ -93,7 +130,7 @@ void main() {
       expect(food.portions.single.id, 90621);
       expect(food.portions.single.unit, 'cup');
       expect(food.portions.single.grams, 168);
-      expect(catalog.expand((food) => food.portions), hasLength(14));
+      expect(catalog.expand((food) => food.portions), hasLength(35));
 
       final family = FamilyDiary();
       final guest = family.add(
@@ -228,7 +265,13 @@ void main() {
       await tester.ensureVisible(dropdowns.at(1));
       await tester.tap(dropdowns.at(1));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Sesame cooking oil').last);
+      final oilOption = find.text('Sesame cooking oil').hitTestable();
+      await tester.scrollUntilVisible(
+        oilOption,
+        100,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(oilOption);
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.byType(TextFormField).at(2));
       await tester.enterText(find.byType(TextFormField).at(2), '4.5');

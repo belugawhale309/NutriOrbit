@@ -62,6 +62,15 @@ Review branch: [Repeat a logged day PR #5](https://github.com/belugawhale309/Nut
 - Chromium confirmed creating a recipe and logging half the weighed batch at 320 and 1440 px. Both runs had no horizontal overflow, failed HTTP responses, page errors, or third-party requests.
 - Recipe nutrition assumes the listed ingredients are retained. The editor shows the source preparation for each ingredient and explains the effect of draining or discarding ingredients. Saved recipes remain session-only. This change introduces no dependencies, data transfers or runtime permissions.
 
-Review branch: [Weighed recipes](https://github.com/belugawhale309/NutriOrbit/compare/codex/repeat-food-day...codex/weighed-recipes).
+Review branch: [Weighed recipes PR #6](https://github.com/belugawhale309/NutriOrbit/pull/6).
 
-Next: expand sourcing for specific preparations and review the encrypted storage design before saving sensitive data.
+## Expanded food catalog
+
+- Added twelve USDA SR Legacy records with English and Tamil aliases. The 23-record catalog now includes boiled chickpeas, okra, eggplant and spinach, cooked millet, plain whole-milk yogurt, papad, tamarind, coconut, coriander, mustard and turmeric.
+- Independently matched all 23 source descriptions, 138 nutrient values and 35 household portion records against the pinned USDA archive. The regenerated JSON matched byte for byte. The bundled Tamil font covers the aliases.
+- Household portion buttons preserve source counts and fractions. Boiled okra uses 80 g for half a cup of slices and 85 g for eight 3-inch pods. USDA gives a generic papad entry without a cooking method or household portion, and a cooked millet entry without a named variety.
+- Dart formatting, Flutter analysis, all 17 tests, and the release web build passed. Chromium logged the 80 g okra portion through Tamil search at 320 and 1440 px with no page errors, failed HTTP responses, horizontal overflow, or third-party requests. This change introduces no dependencies or runtime permissions.
+
+Review branch: [Expanded food catalog](https://github.com/belugawhale309/NutriOrbit/compare/codex/weighed-recipes...codex/regional-catalog).
+
+Next: review the encrypted storage design before saving sensitive data. Continue evaluating licensed preparation-specific coverage for regional dishes.
