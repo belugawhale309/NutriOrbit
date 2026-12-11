@@ -1,0 +1,164 @@
+[
+  {
+    "fdcId": 171844,
+    "title": "Plain chapati or roti",
+    "description": "Bread, chapati or roti, plain, commercially prepared",
+    "aliases": [
+      "chapathi",
+      "roti",
+      "சப்பாத்தி",
+      "ரொட்டி"
+    ],
+    "per100G": {
+      "carbohydrateG": 46.36,
+      "energyKcal": 297.0,
+      "fatG": 7.45,
+      "fibreG": 4.9,
+      "proteinG": 11.25,
+      "sodiumMg": 409.0
+    }
+  },
+  {
+    "fdcId": 171845,
+    "title": "Plain naan",
+    "description": "Bread, naan, plain, commercially prepared, refrigerated",
+    "aliases": [
+      "naan",
+      "நான்"
+    ],
+    "per100G": {
+      "carbohydrateG": 50.43,
+      "energyKcal": 291.0,
+      "fatG": 5.65,
+      "fibreG": 2.2,
+      "proteinG": 9.62,
+      "sodiumMg": 465.0
+    }
+  },
+  {
+    "fdcId": 172421,
+    "title": "Boiled lentils",
+    "description": "Lentils, mature seeds, cooked, boiled, without salt",
+    "aliases": [
+      "lentil",
+      "paruppu",
+      "பருப்பு"
+    ],
+    "per100G": {
+      "carbohydrateG": 20.13,
+      "energyKcal": 116.0,
+      "fatG": 0.38,
+      "fibreG": 7.9,
+      "proteinG": 9.02,
+      "sodiumMg": 2.0
+    }
+  },
+  {
+    "fdcId": 172437,
+    "title": "Boiled pigeon peas",
+    "description": "Pigeon peas (red gram), mature seeds, cooked, boiled, without salt",
+    "aliases": [
+      "red gram",
+      "toor dal",
+      "thuvaram paruppu",
+      "துவரம் பருப்பு"
+    ],
+    "per100G": {
+      "carbohydrateG": 23.25,
+      "energyKcal": 121.0,
+      "fatG": 0.38,
+      "fibreG": 6.7,
+      "proteinG": 6.76,
+      "sodiumMg": 5.0
+    }
+  },
+  {
+    "fdcId": 174075,
+    "title": "Whole-wheat chapati or roti",
+    "description": "Bread, chapati or roti, whole wheat, commercially prepared, frozen",
+    "aliases": [
+      "chapathi",
+      "roti",
+      "சப்பாத்தி",
+      "ரொட்டி"
+    ],
+    "per100G": {
+      "carbohydrateG": 46.13,
+      "energyKcal": 299.0,
+      "fatG": 9.2,
+      "fibreG": 9.7,
+      "proteinG": 7.85,
+      "sodiumMg": 298.0
+    }
+  },
+  {
+    "fdcId": 174076,
+    "title": "Whole-wheat paratha",
+    "description": "Bread, paratha, whole wheat, commercially prepared, frozen",
+    "aliases": [
+      "paratha",
+      "பராத்தா"
+    ],
+    "per100G": {
+      "carbohydrateG": 45.35,
+      "energyKcal": 326.0,
+      "fatG": 13.2,
+      "fibreG": 9.6,
+      "proteinG": 6.36,
+      "sodiumMg": 452.0
+    }
+  },
+  {
+    "fdcId": 174077,
+    "title": "Whole-wheat naan",
+    "description": "Bread, naan, whole wheat, commercially prepared, refrigerated",
+    "aliases": [
+      "naan",
+      "நான்"
+    ],
+    "per100G": {
+      "carbohydrateG": 46.21,
+      "energyKcal": 286.0,
+      "fatG": 6.7,
+      "fibreG": 4.8,
+      "proteinG": 10.2,
+      "sodiumMg": 467.0
+    }
+  },
+  {
+    "fdcId": 174257,
+    "title": "Boiled mung beans",
+    "description": "Mung beans, mature seeds, cooked, boiled, without salt",
+    "aliases": [
+      "whole green gram",
+      "pasipayaru",
+      "பாசிப்பயறு"
+    ],
+    "per100G": {
+      "carbohydrateG": 19.15,
+      "energyKcal": 105.0,
+      "fatG": 0.38,
+      "fibreG": 7.6,
+      "proteinG": 7.02,
+      "sodiumMg": 2.0
+    }
+  },
+  {
+    "fdcId": 174284,
+    "title": "Raw red lentils",
+    "description": "Lentils, pink or red, raw",
+    "aliases": [
+      "masoor dal",
+      "masoor",
+      "மைசூர் பருப்பு"
+    ],
+    "per100G": {
+      "carbohydrateG": 63.1,
+      "energyKcal": 358.0,
+      "fatG": 2.17,
+      "fibreG": 10.8,
+      "proteinG": 23.91,
+      "sodiumMg": 7.0
+    }
+  }
+]

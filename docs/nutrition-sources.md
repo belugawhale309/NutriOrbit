@@ -1,0 +1,17 @@
+# Nutrition data sources
+
+The starter catalog uses nine source records from U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy, April 2018. FoodData Central data are published under CC0. The catalog stores FoodData Central IDs, the USDA preparation descriptions and six measures per 100 g. English and Tamil search aliases are editorial metadata. [USDA license](https://fdc.nal.usda.gov/api-guide) · [Source archive](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+
+Nutrient entries are estimates for a weighed amount of the specified preparation. Cooking water, oil, salt, brands and recipe changes can affect the result. The commercially prepared breads retain the USDA preparation descriptors. A family recipe needs its own ingredient quantities and cooked yield.
+
+Run this command with Python 3.11 or newer to reproduce the shipped catalog from the USDA ZIP.
+
+```sh
+python3 tools/export_sr_legacy.py /path/to/sr-legacy.zip app/assets/sr_legacy_foods.json
+```
+
+The script checks the archive's SHA-256, preserves USDA descriptions, and fails on missing or duplicate nutrients. The app retains the source ID and serving basis at the point of logging.
+
+The Indian Food Composition Tables 2017 require prior written permission for electronic reuse in a product. The starter catalog uses only USDA records. Regional recipe and portion validation remain open. [IFCT rights notice](https://www.nin.res.in/ebooks/IFCT2017_16122024.pdf)
+
+The app bundles a regular-weight Tamil subset of Noto Sans Tamil so Tamil text can render without loading a remote font. The included SIL Open Font License covers the font. [Noto Sans Tamil source](https://github.com/google/fonts/tree/main/ofl/notosanstamil)

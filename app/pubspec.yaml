@@ -18,3 +18,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/sr_legacy_foods.json
+    - fonts/OFL-NotoSansTamil.txt
+  fonts:
+    - family: Noto Sans Tamil
+      fonts:
+        - asset: fonts/NotoSansTamil.ttf

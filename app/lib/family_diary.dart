@@ -1,5 +1,6 @@
 import 'package:characters/characters.dart';
 
+import 'food_diary.dart';
 import 'hydration_log.dart';
 
 enum ProfileRole { adult, child }
@@ -17,6 +18,7 @@ class FamilyDiary {
 
   final Map<int, FamilyProfile> _profiles = {self.id: self};
   final Map<int, HydrationLog> _adultHydration = {self.id: HydrationLog()};
+  final Map<int, FoodDiary> _foodDiaries = {self.id: FoodDiary()};
   final Map<int, Set<DateTime>> _childWaterDays = {};
   int _lastId = self.id;
 
@@ -45,11 +47,16 @@ class FamilyDiary {
     switch (role) {
       case ProfileRole.adult:
         _adultHydration[profile.id] = HydrationLog();
+        _foodDiaries[profile.id] = FoodDiary();
       case ProfileRole.child:
         _childWaterDays[profile.id] = {};
     }
     return profile;
   }
+
+  FoodDiary foodDiary(int profileId) =>
+      _foodDiaries[profileId] ??
+      (throw StateError('An adult profile is required.'));
 
   int waterTotal(int profileId, DateTime date) =>
       _adultLog(profileId).totalFor(date);
@@ -76,6 +83,7 @@ class FamilyDiary {
     }
     _profiles.remove(profileId);
     _adultHydration.remove(profileId);
+    _foodDiaries.remove(profileId);
     _childWaterDays.remove(profileId);
   }
 

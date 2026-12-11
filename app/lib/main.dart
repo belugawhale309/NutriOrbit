@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'family_diary.dart';
+import 'food_diary_page.dart';
 import 'resting_energy_dialog.dart';
 
 void main() => runApp(const NutriOrbit());
@@ -18,7 +19,11 @@ class NutriOrbit extends StatelessWidget {
     return MaterialApp(
       title: 'NutriOrbit',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorScheme: colors, useMaterial3: true),
+      theme: ThemeData(
+        colorScheme: colors,
+        useMaterial3: true,
+        fontFamilyFallback: const ['Noto Sans Tamil'],
+      ),
       home: const OrbitHome(),
     );
   }
@@ -27,7 +32,8 @@ class NutriOrbit extends StatelessWidget {
 enum OrbitPage {
   today('Today', Icons.today_outlined),
   hydration('Hydration', Icons.water_drop_outlined),
-  family('Family', Icons.people_outline);
+  family('Family', Icons.people_outline),
+  food('Food', Icons.restaurant_outlined);
 
   const OrbitPage(this.label, this.icon);
   final String label;
@@ -47,7 +53,7 @@ class _OrbitHomeState extends State<OrbitHome> {
   DateTime _day = DateUtils.dateOnly(DateTime.now());
   OrbitPage _page = OrbitPage.today;
 
-  void _navigate(int index) => setState(() => _page = OrbitPage.values[index]);
+  void _navigate(OrbitPage page) => setState(() => _page = page);
 
   Future<void> _selectDate() async {
     final now = DateUtils.dateOnly(DateTime.now());
@@ -158,6 +164,10 @@ class _OrbitHomeState extends State<OrbitHome> {
     final isAdult = _profile.role == ProfileRole.adult;
     final total = isAdult ? _family.waterTotal(_profile.id, _day) : 0;
     final today = _page == OrbitPage.today;
+    final pages = [
+      for (final page in OrbitPage.values)
+        if (isAdult || page != OrbitPage.food) page,
+    ];
     final content = Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -184,7 +194,9 @@ class _OrbitHomeState extends State<OrbitHome> {
                 ),
               ),
               const SizedBox(height: 24),
-              if (!isAdult)
+              if (_page == OrbitPage.food)
+                FoodDiaryPage(date: _day, diary: _family.foodDiary(_profile.id))
+              else if (!isAdult)
                 _childHabit()
               else
                 _GlassPanel(
@@ -208,7 +220,7 @@ class _OrbitHomeState extends State<OrbitHome> {
                       const SizedBox(height: 24),
                       if (today)
                         FilledButton.icon(
-                          onPressed: () => _navigate(OrbitPage.hydration.index),
+                          onPressed: () => _navigate(OrbitPage.hydration),
                           icon: const Icon(Icons.add),
                           label: const Text('Log water'),
                         )
@@ -260,10 +272,10 @@ class _OrbitHomeState extends State<OrbitHome> {
       bottomNavigationBar: wide
           ? null
           : NavigationBar(
-              selectedIndex: _page.index,
-              onDestinationSelected: _navigate,
+              selectedIndex: pages.indexOf(_page),
+              onDestinationSelected: (index) => _navigate(pages[index]),
               destinations: [
-                for (final page in OrbitPage.values)
+                for (final page in pages)
                   NavigationDestination(
                     icon: Icon(page.icon),
                     label: page.label,
@@ -283,11 +295,11 @@ class _OrbitHomeState extends State<OrbitHome> {
               ? Row(
                   children: [
                     NavigationRail(
-                      selectedIndex: _page.index,
-                      onDestinationSelected: _navigate,
+                      selectedIndex: pages.indexOf(_page),
+                      onDestinationSelected: (index) => _navigate(pages[index]),
                       labelType: NavigationRailLabelType.all,
                       destinations: [
-                        for (final page in OrbitPage.values)
+                        for (final page in pages)
                           NavigationRailDestination(
                             icon: Icon(page.icon),
                             label: Text(page.label),

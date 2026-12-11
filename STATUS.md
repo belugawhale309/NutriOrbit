@@ -23,6 +23,17 @@ Review branch: [Foundation PR #1](https://github.com/belugawhale309/NutriOrbit/p
 - Local profile switching scopes records within the session. Device-level identity, encrypted persistence and consent revocation across devices remain future work. Activity-adjusted estimates, goals, units, and dietary preferences also remain open.
 - Verified nine candidate catalog records against the USDA SR Legacy April 2018 release, including cooked lentils, red gram, and mung beans plus commercially prepared breads. The catalog still needs serving measurements, reviewed aliases, and dish data. [USDA SR Legacy release](https://fdc.nal.usda.gov/download-datasets)
 
-Review branch: [codex/family-wellness](https://github.com/belugawhale309/NutriOrbit/compare/codex/flutter-foundation...codex/family-wellness)
+Review branch: [Family wellness PR #2](https://github.com/belugawhale309/NutriOrbit/pull/2). Web, Android debug and iOS simulator jobs passed on [GitHub Actions](https://github.com/belugawhale309/NutriOrbit/actions/runs/48689549821).
 
-Next: add encrypted persistence and finish family onboarding. Use licensed records and preparation-specific portions for the food engine.
+
+## Licensed food catalog and meal logging
+
+- Added nine USDA SR Legacy records with FoodData Central IDs, English and Tamil search aliases, the source preparation description and six per-100 g nutrients. The export script reproduced the bundled JSON byte for byte from the pinned USDA archive. [Nutrition sources](docs/nutrition-sources.md)
+- Added date-scoped adult portions in grams, deletion, and totals for energy, protein, carbohydrates, fat, fibre and sodium. The data and Tamil fallback font are bundled locally. Child profiles have no calorie logging route.
+- Dart formatting, Flutter analysis and all 14 Dart and Flutter tests passed. Tests covered Tamil search, the source ID shown at logging, weight conversion, removal and profile isolation.
+- The release web build passed. Chromium verified Tamil search, source details and portion logging at 320 and 1440 px with no failed requests, page errors or third-party traffic.
+- The starter catalog covers selected foods and ingredients. Regional recipes, verified household portions, editing, favourites, offline storage, migration and comprehensive clinical and data review remain open.
+
+Review branch: [Licensed food catalog PR #3](https://github.com/belugawhale309/NutriOrbit/pull/3)
+
+Next: add encrypted persistence for the existing flows and complete recipe and portion support before expanding the catalog.
