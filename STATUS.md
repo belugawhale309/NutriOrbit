@@ -31,8 +31,9 @@ Review branch: [Family wellness PR #2](https://github.com/belugawhale309/NutriOr
 - Added nine USDA SR Legacy records with FoodData Central IDs, English and Tamil search aliases, the source preparation description and six per-100 g nutrients. The export script reproduced the bundled JSON byte for byte from the pinned USDA archive. [Nutrition sources](docs/nutrition-sources.md)
 - Added date-scoped adult portions in grams, deletion, and totals for energy, protein, carbohydrates, fat, fibre and sodium. The data and Tamil fallback font are bundled locally. Child profiles have no calorie logging route.
 - Dart formatting, Flutter analysis and all 14 Dart and Flutter tests passed. Tests covered Tamil search, the source ID shown at logging, weight conversion, removal and profile isolation.
+- The release web build passed. Chromium verified Tamil search, source details and portion logging at 320 and 1440 px with no failed requests, page errors or third-party traffic.
 - The starter catalog covers selected foods and ingredients. Regional recipes, verified household portions, editing, favourites, offline storage, migration and comprehensive clinical and data review remain open.
 
-Review branch: [codex/licensed-food-catalog](https://github.com/belugawhale309/NutriOrbit/compare/codex/family-wellness...codex/licensed-food-catalog)
+Review branch: [Licensed food catalog PR #3](https://github.com/belugawhale309/NutriOrbit/pull/3)
 
 Next: add encrypted persistence for the existing flows and complete recipe and portion support before expanding the catalog.
