@@ -60,6 +60,7 @@ void main() {
     await tester.tap(create);
     await tester.pumpAndSettle();
     expect(find.text('Estimate resting energy'), findsNothing);
+    expect(find.text('Trends'), findsNothing);
     await tester.tap(find.text('Hydration'));
     await tester.pumpAndSettle();
     expect(find.text('Add 500 mL'), findsNothing);

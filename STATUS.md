@@ -71,6 +71,15 @@ Review branch: [Weighed recipes PR #6](https://github.com/belugawhale309/NutriOr
 - Household portion buttons preserve source counts and fractions. Boiled okra uses 80 g for half a cup of slices and 85 g for eight 3-inch pods. USDA gives a generic papad entry without a cooking method or household portion, and a cooked millet entry without a named variety.
 - Dart formatting, Flutter analysis, all 17 tests, and the release web build passed. Chromium logged the 80 g okra portion through Tamil search at 320 and 1440 px with no page errors, failed HTTP responses, horizontal overflow, or third-party requests. This change introduces no dependencies or runtime permissions.
 
-Review branch: [Expanded food catalog](https://github.com/belugawhale309/NutriOrbit/compare/codex/weighed-recipes...codex/regional-catalog).
+Review branch: [Expanded food catalog PR #7](https://github.com/belugawhale309/NutriOrbit/pull/7).
 
-Next: review the encrypted storage design before saving sensitive data. Continue evaluating licensed preparation-specific coverage for regional dishes.
+## Nutrition trends and storage boundary
+
+- Added per-adult-profile nutrition history for the selected day and rolling 7- and 30-day windows. The nutrient selector controls the chart, and selecting a date shows all six estimates. Missing diary days are distinct from recorded zeros and excluded from the average.
+- Dart formatting, Flutter analysis, all 19 tests, and the release web build passed. Tests cover calendar boundaries, period and nutrient selection, missing days, zero amounts, and the absence of Trends for child profiles.
+- Chromium verified logging 80 g of boiled okra, then opening Trends and changing periods at 320 and 1440 px. No horizontal overflow, page errors, failed requests or third-party traffic were observed.
+- On 2026-12-11 the project owner approved opt-in iOS and Android vaults with separate adult passphrases, guardian access to child records, and session-only web. [Storage security review](docs/storage-security-review.md). The current build remains session-only. No persistence, permissions, or network paths were added.
+
+Review branch: [Nutrition trends](https://github.com/belugawhale309/NutriOrbit/compare/codex/regional-catalog...codex/nutrition-trends).
+
+Next: implement and verify the approved on-device vault, including key handling, atomic writes, deletion, and real-device unlock behavior.

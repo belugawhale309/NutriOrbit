@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'family_diary.dart';
 import 'food_diary_page.dart';
 import 'resting_energy_dialog.dart';
+import 'nutrition_trends.dart';
 
 void main() => runApp(const NutriOrbit());
 
@@ -33,7 +34,8 @@ enum OrbitPage {
   today('Today', Icons.today_outlined),
   hydration('Hydration', Icons.water_drop_outlined),
   family('Family', Icons.people_outline),
-  food('Food', Icons.restaurant_outlined);
+  food('Food', Icons.restaurant_outlined),
+  trends('Trends', Icons.bar_chart_outlined);
 
   const OrbitPage(this.label, this.icon);
   final String label;
@@ -166,7 +168,8 @@ class _OrbitHomeState extends State<OrbitHome> {
     final today = _page == OrbitPage.today;
     final pages = [
       for (final page in OrbitPage.values)
-        if (isAdult || page != OrbitPage.food) page,
+        if (isAdult || (page != OrbitPage.food && page != OrbitPage.trends))
+          page,
     ];
     final content = Align(
       alignment: Alignment.topCenter,
@@ -196,6 +199,11 @@ class _OrbitHomeState extends State<OrbitHome> {
               const SizedBox(height: 24),
               if (_page == OrbitPage.food)
                 FoodDiaryPage(date: _day, diary: _family.foodDiary(_profile.id))
+              else if (_page == OrbitPage.trends)
+                NutritionTrends(
+                  endDate: _day,
+                  diary: _family.foodDiary(_profile.id),
+                )
               else if (!isAdult)
                 _childHabit()
               else
