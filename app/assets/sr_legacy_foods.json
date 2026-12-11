@@ -1,5 +1,651 @@
 [
   {
+    "fdcId": 167747,
+    "title": "Raw lemon juice",
+    "description": "Lemon juice, raw",
+    "aliases": [
+      "lemon juice"
+    ],
+    "per100G": {
+      "carbohydrateG": 6.9,
+      "energyKcal": 22.0,
+      "fatG": 0.24,
+      "fibreG": 0.3,
+      "proteinG": 0.35,
+      "sodiumMg": 1.0
+    },
+    "portions": [
+      {
+        "id": 81887,
+        "amount": 1.0,
+        "unit": "cup",
+        "grams": 244.0
+      },
+      {
+        "id": 81888,
+        "amount": 1.0,
+        "unit": "fl oz",
+        "grams": 30.5
+      },
+      {
+        "id": 81889,
+        "amount": 1.0,
+        "unit": "lemon yields",
+        "grams": 48.0
+      },
+      {
+        "id": 81890,
+        "amount": 1.0,
+        "unit": "wedge yields",
+        "grams": 5.9
+      }
+    ]
+  },
+  {
+    "fdcId": 168914,
+    "title": "Cooked rice noodles",
+    "description": "Rice noodles, cooked",
+    "aliases": [
+      "rice noodles"
+    ],
+    "per100G": {
+      "carbohydrateG": 24.01,
+      "energyKcal": 108.0,
+      "fatG": 0.2,
+      "fibreG": 1.0,
+      "proteinG": 1.79,
+      "sodiumMg": 19.0
+    },
+    "portions": [
+      {
+        "id": 83974,
+        "amount": 1.0,
+        "unit": "cup",
+        "grams": 176.0
+      }
+    ]
+  },
+  {
+    "fdcId": 168933,
+    "title": "Dry semolina",
+    "description": "Semolina, unenriched",
+    "aliases": [
+      "rava",
+      "sooji",
+      "suji",
+      "ரவை"
+    ],
+    "per100G": {
+      "carbohydrateG": 72.83,
+      "energyKcal": 360.0,
+      "fatG": 1.05,
+      "fibreG": 3.9,
+      "proteinG": 12.68,
+      "sodiumMg": 1.0
+    },
+    "portions": [
+      {
+        "id": 84021,
+        "amount": 1.0,
+        "unit": "cup",
+        "grams": 167.0
+      }
+    ]
+  },
+  {
+    "fdcId": 169655,
+    "title": "Granulated sugar",
+    "description": "Sugars, granulated",
+    "aliases": [
+      "sugar",
+      "சர்க்கரை"
+    ],
+    "per100G": {
+      "carbohydrateG": 99.98,
+      "energyKcal": 387.0,
+      "fatG": 0.0,
+      "fibreG": 0.0,
+      "proteinG": 0.0,
+      "sodiumMg": 1.0
+    },
+    "portions": [
+      {
+        "id": 85286,
+        "amount": 1.0,
+        "unit": "serving packet",
+        "grams": 2.8
+      },
+      {
+        "id": 85287,
+        "amount": 1.0,
+        "unit": "tsp",
+        "grams": 4.2
+      },
+      {
+        "id": 85288,
+        "amount": 1.0,
+        "unit": "cup",
+        "grams": 200.0
+      },
+      {
+        "id": 85289,
+        "amount": 1.0,
+        "unit": "serving 1 cube",
+        "grams": 2.3
+      }
+    ]
+  },
+  {
+    "fdcId": 170000,
+    "title": "Raw onion",
+    "description": "Onions, raw",
+    "aliases": [
+      "onion",
+      "வெங்காயம்"
+    ],
+    "per100G": {
+      "carbohydrateG": 9.34,
+      "energyKcal": 40.0,
+      "fatG": 0.1,
+      "fibreG": 1.7,
+      "proteinG": 1.1,
+      "sodiumMg": 4.0
+    },
+    "portions": [
+      {
+        "id": 85855,
+        "amount": 1.0,
+        "unit": "cup, chopped",
+        "grams": 160.0
+      },
+      {
+        "id": 85856,
+        "amount": 1.0,
+        "unit": "cup, sliced",
+        "grams": 115.0
+      },
+      {
+        "id": 85857,
+        "amount": 1.0,
+        "unit": "tbsp chopped",
+        "grams": 10.0
+      },
+      {
+        "id": 85858,
+        "amount": 1.0,
+        "unit": "large",
+        "grams": 150.0
+      },
+      {
+        "id": 85859,
+        "amount": 1.0,
+        "unit": "slice, large (1/4\" thick)",
+        "grams": 38.0
+      },
+      {
+        "id": 85860,
+        "amount": 1.0,
+        "unit": "medium (2-1/2\" dia)",
+        "grams": 110.0
+      },
+      {
+        "id": 85861,
+        "amount": 1.0,
+        "unit": "slice, medium (1/8\" thick)",
+        "grams": 14.0
+      },
+      {
+        "id": 85862,
+        "amount": 1.0,
+        "unit": "small",
+        "grams": 70.0
+      },
+      {
+        "id": 85863,
+        "amount": 1.0,
+        "unit": "slice, thin",
+        "grams": 9.0
+      },
+      {
+        "id": 85864,
+        "amount": 10.0,
+        "unit": "rings",
+        "grams": 60.0
+      }
+    ]
+  },
+  {
+    "fdcId": 170394,
+    "title": "Boiled carrots",
+    "description": "Carrots, cooked, boiled, drained, without salt",
+    "aliases": [
+      "carrot",
+      "கேரட்"
+    ],
+    "per100G": {
+      "carbohydrateG": 8.22,
+      "energyKcal": 35.0,
+      "fatG": 0.18,
+      "fibreG": 3.0,
+      "proteinG": 0.76,
+      "sodiumMg": 58.0
+    },
+    "portions": [
+      {
+        "id": 86564,
+        "amount": 1.0,
+        "unit": "tbsp",
+        "grams": 9.7
+      },
+      {
+        "id": 86565,
+        "amount": 0.5,
+        "unit": "cup slices",
+        "grams": 78.0
+      },
+      {
+        "id": 86566,
+        "amount": 1.0,
+        "unit": "carrot",
+        "grams": 46.0
+      }
+    ]
+  },
+  {
+    "fdcId": 170397,
+    "title": "Boiled cauliflower",
+    "description": "Cauliflower, cooked, boiled, drained, without salt",
+    "aliases": [
+      "gobi",
+      "cauliflower",
+      "காலிஃபிளவர்"
+    ],
+    "per100G": {
+      "carbohydrateG": 4.11,
+      "energyKcal": 23.0,
+      "fatG": 0.45,
+      "fibreG": 2.3,
+      "proteinG": 1.84,
+      "sodiumMg": 15.0
+    },
+    "portions": [
+      {
+        "id": 86573,
+        "amount": 0.5,
+        "unit": "cup (1\" pieces)",
+        "grams": 62.0
+      },
+      {
+        "id": 86574,
+        "amount": 3.0,
+        "unit": "flowerets",
+        "grams": 54.0
+      }
+    ]
+  },
+  {
+    "fdcId": 170420,
+    "title": "Boiled green peas",
+    "description": "Peas, green, cooked, boiled, drained, without salt",
+    "aliases": [
+      "matar",
+      "green peas",
+      "பட்டாணி"
+    ],
+    "per100G": {
+      "carbohydrateG": 15.63,
+      "energyKcal": 84.0,
+      "fatG": 0.22,
+      "fibreG": 5.5,
+      "proteinG": 5.36,
+      "sodiumMg": 3.0
+    },
+    "portions": [
+      {
+        "id": 86614,
+        "amount": 1.0,
+        "unit": "cup",
+        "grams": 160.0
+      }
+    ]
+  },
+  {
+    "fdcId": 170438,
+    "title": "Boiled potato flesh",
+    "description": "Potatoes, boiled, cooked in skin, flesh, without salt",
+    "aliases": [
+      "aloo",
+      "potato",
+      "உருளைக்கிழங்கு"
+    ],
+    "per100G": {
+      "carbohydrateG": 20.13,
+      "energyKcal": 87.0,
+      "fatG": 0.1,
+      "fibreG": 1.8,
+      "proteinG": 1.87,
+      "sodiumMg": 4.0
+    },
+    "portions": [
+      {
+        "id": 86648,
+        "amount": 0.5,
+        "unit": "cup",
+        "grams": 78.0
+      },
+      {
+        "id": 86649,
+        "amount": 1.0,
+        "unit": "potato (2-1/2\" dia, sphere)",
+        "grams": 136.0
+      }
+    ]
+  },
+  {
+    "fdcId": 170457,
+    "title": "Raw tomato",
+    "description": "Tomatoes, red, ripe, raw, year round average",
+    "aliases": [
+      "tomato",
+      "தக்காளி"
+    ],
+    "per100G": {
+      "carbohydrateG": 3.89,
+      "energyKcal": 18.0,
+      "fatG": 0.2,
+      "fibreG": 1.2,
+      "proteinG": 0.88,
+      "sodiumMg": 5.0
+    },
+    "portions": [
+      {
+        "id": 86681,
+        "amount": 1.0,
+        "unit": "cup cherry tomatoes",
+        "grams": 149.0
+      },
+      {
+        "id": 86682,
+        "amount": 1.0,
+        "unit": "cup, chopped or sliced",
+        "grams": 180.0
+      },
+      {
+        "id": 86683,
+        "amount": 1.0,
+        "unit": "Italian tomato",
+        "grams": 62.0
+      },
+      {
+        "id": 86684,
+        "amount": 1.0,
+        "unit": "cherry",
+        "grams": 17.0
+      },
+      {
+        "id": 86685,
+        "amount": 1.0,
+        "unit": "large whole (3\" dia)",
+        "grams": 182.0
+      },
+      {
+        "id": 86686,
+        "amount": 1.0,
+        "unit": "medium whole (2-3/5\" dia)",
+        "grams": 123.0
+      },
+      {
+        "id": 86687,
+        "amount": 1.0,
+        "unit": "slice, medium (1/4\" thick)",
+        "grams": 20.0
+      },
+      {
+        "id": 86688,
+        "amount": 1.0,
+        "unit": "plum tomato",
+        "grams": 62.0
+      },
+      {
+        "id": 86689,
+        "amount": 1.0,
+        "unit": "small whole (2-2/5\" dia)",
+        "grams": 91.0
+      },
+      {
+        "id": 86690,
+        "amount": 1.0,
+        "unit": "slice, thick/large (1/2\" thick)",
+        "grams": 27.0
+      },
+      {
+        "id": 86691,
+        "amount": 1.0,
+        "unit": "wedge (1/4 of medium tomato)",
+        "grams": 31.0
+      },
+      {
+        "id": 86692,
+        "amount": 1.0,
+        "unit": "slice, thin/small",
+        "grams": 15.0
+      },
+      {
+        "id": 86693,
+        "amount": 1.0,
+        "unit": "NLEA serving",
+        "grams": 148.0
+      }
+    ]
+  },
+  {
+    "fdcId": 170923,
+    "title": "Cumin seed",
+    "description": "Spices, cumin seed",
+    "aliases": [
+      "jeera",
+      "cumin",
+      "சீரகம்"
+    ],
+    "per100G": {
+      "carbohydrateG": 44.24,
+      "energyKcal": 375.0,
+      "fatG": 22.27,
+      "fibreG": 10.5,
+      "proteinG": 17.81,
+      "sodiumMg": 168.0
+    },
+    "portions": [
+      {
+        "id": 87544,
+        "amount": 1.0,
+        "unit": "tsp, whole",
+        "grams": 2.1
+      },
+      {
+        "id": 87545,
+        "amount": 1.0,
+        "unit": "tbsp, whole",
+        "grams": 6.0
+      }
+    ]
+  },
+  {
+    "fdcId": 171265,
+    "title": "Whole milk, 3.25%",
+    "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "aliases": [
+      "whole milk",
+      "பால்"
+    ],
+    "per100G": {
+      "carbohydrateG": 4.8,
+      "energyKcal": 61.0,
+      "fatG": 3.25,
+      "fibreG": 0.0,
+      "proteinG": 3.15,
+      "sodiumMg": 43.0
+    },
+    "portions": [
+      {
+        "id": 88314,
+        "amount": 1.0,
+        "unit": "cup",
+        "grams": 244.0
+      },
+      {
+        "id": 88315,
+        "amount": 1.0,
+        "unit": "fl oz",
+        "grams": 30.5
+      },
+      {
+        "id": 88316,
+        "amount": 1.0,
+        "unit": "tbsp",
+        "grams": 15.0
+      },
+      {
+        "id": 88317,
+        "amount": 1.0,
+        "unit": "quart",
+        "grams": 976.0
+      }
+    ]
+  },
+  {
+    "fdcId": 171890,
+    "title": "Brewed coffee",
+    "description": "Beverages, coffee, brewed, prepared with tap water",
+    "aliases": [
+      "black coffee",
+      "காபி"
+    ],
+    "per100G": {
+      "carbohydrateG": 0.0,
+      "energyKcal": 1.0,
+      "fatG": 0.02,
+      "fibreG": 0.0,
+      "proteinG": 0.12,
+      "sodiumMg": 2.0
+    },
+    "portions": [
+      {
+        "id": 89518,
+        "amount": 1.0,
+        "unit": "fl oz",
+        "grams": 29.6
+      },
+      {
+        "id": 89519,
+        "amount": 6.0,
+        "unit": "fl oz",
+        "grams": 178.0
+      },
+      {
+        "id": 89520,
+        "amount": 1.0,
+        "unit": "cup (8 fl oz)",
+        "grams": 237.0
+      }
+    ]
+  },
+  {
+    "fdcId": 173227,
+    "title": "Brewed black tea",
+    "description": "Beverages, tea, black, brewed, prepared with tap water",
+    "aliases": [
+      "black tea",
+      "தேநீர்"
+    ],
+    "per100G": {
+      "carbohydrateG": 0.3,
+      "energyKcal": 1.0,
+      "fatG": 0.0,
+      "fibreG": 0.0,
+      "proteinG": 0.0,
+      "sodiumMg": 3.0
+    },
+    "portions": [
+      {
+        "id": 92145,
+        "amount": 1.0,
+        "unit": "fl oz",
+        "grams": 29.6
+      },
+      {
+        "id": 92146,
+        "amount": 6.0,
+        "unit": "fl oz",
+        "grams": 178.0
+      },
+      {
+        "id": 92147,
+        "amount": 1.0,
+        "unit": "cup (8 fl oz)",
+        "grams": 237.0
+      }
+    ]
+  },
+  {
+    "fdcId": 174256,
+    "title": "Raw dry mung beans",
+    "description": "Mung beans, mature seeds, raw",
+    "aliases": [
+      "whole moong",
+      "pachai payaru",
+      "பச்சைப்பயறு"
+    ],
+    "per100G": {
+      "carbohydrateG": 62.62,
+      "energyKcal": 347.0,
+      "fatG": 1.15,
+      "fibreG": 16.3,
+      "proteinG": 23.86,
+      "sodiumMg": 15.0
+    },
+    "portions": [
+      {
+        "id": 94030,
+        "amount": 1.0,
+        "unit": "cup",
+        "grams": 207.0
+      },
+      {
+        "id": 94031,
+        "amount": 1.0,
+        "unit": "tbsp",
+        "grams": 13.0
+      }
+    ]
+  },
+  {
+    "fdcId": 174288,
+    "title": "Chickpea flour",
+    "description": "Chickpea flour (besan)",
+    "aliases": [
+      "besan",
+      "gram flour",
+      "கடலை மாவு"
+    ],
+    "per100G": {
+      "carbohydrateG": 57.82,
+      "energyKcal": 387.0,
+      "fatG": 6.69,
+      "fibreG": 10.8,
+      "proteinG": 22.39,
+      "sodiumMg": 64.0
+    },
+    "portions": [
+      {
+        "id": 94085,
+        "amount": 1.0,
+        "unit": "cup",
+        "grams": 92.0
+      }
+    ]
+  },
+  {
     "fdcId": 167763,
     "title": "Raw tamarind",
     "description": "Tamarinds, raw",

@@ -101,3 +101,9 @@ Next: provision per-vault device secrets in Android Keystore and Apple Keychain 
 ## Boiled eggs
 
 - Added the USDA hard-boiled whole egg record (FDC 173424), with English and Tamil search aliases and source weights for a large egg, a tablespoon, and a cup chopped. The catalog now has 24 records and 38 portions.
+
+## Indian meal menus and drink calculator
+
+- Added 20 adjustable presets spanning South Indian and North Indian breakfast, lunch, snacks, dinner, and milk tea and coffee. Added 16 USDA ingredient records, bringing the catalog to 40 foods and 94 source portions.
+- The menu browser filters by region and meal. Food search also finds matching presets. Calories recalculate from the ingredient weights and serving count. Sugar shortcuts use the USDA 4.2 g teaspoon. Menu recipes are illustrative and their preparation and cooked yield can be adjusted.
+- Verified byte-for-byte export, Tamil glyph coverage, Flutter analysis, all 23 tests and the release web build. Chromium verified regional filters and tea and coffee sugar calculations at 320 and 1440 px.
