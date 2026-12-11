@@ -322,7 +322,7 @@ class _PortionDialogState extends State<_PortionDialog> {
                       onPressed: () =>
                           _grams.text = _formatGrams(portion.grams),
                       child: Text(
-                        '1 ${portion.unit} · ${_formatGrams(portion.grams)} g',
+                        '${_formatGrams(portion.amount)} ${portion.unit} · ${_formatGrams(portion.grams)} g',
                       ),
                     ),
                 ],

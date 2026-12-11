@@ -12,12 +12,24 @@ import zipfile
 
 ARCHIVE_SHA256 = "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"
 FOODS = {
+    "167763": ("Raw tamarind", ["tamarind pulp", "puli", "புளி"]),
+    "168106": ("Papad", ["papadam", "appalam", "அப்பளம்"]),
+    "168463": ("Boiled spinach", ["spinach", "pasalai keerai", "பசலைக்கீரை"]),
+    "168871": ("Cooked millet", ["millet", "siruthaniyam", "சிறுதானியம்"]),
+    "169229": ("Boiled eggplant", ["aubergine", "brinjal", "kathirikai", "கத்தரிக்காய்"]),
+    "169261": ("Boiled okra", ["ladies finger", "vendakkai", "வெண்டைக்காய்"]),
     "169757": ("Cooked white rice", ["long-grain rice", "sadham", "சாதம்"]),
+    "169997": ("Raw coriander leaves", ["cilantro", "kothamalli", "கொத்தமல்லி"]),
+    "170169": ("Raw coconut meat", ["coconut flesh", "thengai", "தேங்காய்"]),
+    "170929": ("Ground mustard seed", ["mustard", "kadugu", "கடுகு"]),
     "171016": ("Sesame cooking oil", ["gingelly oil", "nallennai", "நல்லெண்ணெய்"]),
+    "171284": ("Plain whole-milk yogurt", ["yoghurt", "thayir", "தயிர்"]),
     "171844": ("Plain chapati or roti", ["chapathi", "roti", "சப்பாத்தி", "ரொட்டி"]),
     "171845": ("Plain naan", ["naan", "நான்"]),
     "172421": ("Boiled lentils", ["lentil", "paruppu", "பருப்பு"]),
+    "172231": ("Ground turmeric", ["turmeric", "manjal", "மஞ்சள்"]),
     "172437": ("Boiled pigeon peas", ["red gram", "toor dal", "thuvaram paruppu", "துவரம் பருப்பு"]),
+    "173757": ("Boiled chickpeas", ["garbanzo", "chana", "kondakadalai", "கொண்டைக்கடலை"]),
     "174075": ("Whole-wheat chapati or roti", ["chapathi", "roti", "சப்பாத்தி", "ரொட்டி"]),
     "174076": ("Whole-wheat paratha", ["paratha", "பராத்தா"]),
     "174077": ("Whole-wheat naan", ["naan", "நான்"]),
@@ -70,13 +82,15 @@ def export(archive_path):
             # SR Legacy uses the modifier column for these household units.
             label = row["modifier"]
             grams = float(row["gram_weight"])
-            if (row["amount"] != "1" or row["measure_unit_id"] != "9999"
+            amount = float(row["amount"])
+            if (not math.isfinite(amount) or amount <= 0 or row["measure_unit_id"] != "9999"
                     or row["portion_description"] or row["footnote"]
-                    or label not in {"cup", "tbsp", "tablespoon", "tsp", "piece"}
+                    or not label.strip()
                     or not math.isfinite(grams) or not 0 < grams <= 10000):
                 raise ValueError(f"Review portion {row['id']} for FDC {food_id}")
             portions[food_id].append({
                 "id": int(row["id"]),
+                "amount": amount,
                 "unit": label,
                 "grams": grams,
             })
