@@ -80,6 +80,15 @@ Review branch: [Expanded food catalog PR #7](https://github.com/belugawhale309/N
 - Chromium verified logging 80 g of boiled okra, then opening Trends and changing periods at 320 and 1440 px. No horizontal overflow, page errors, failed requests or third-party traffic were observed.
 - On 2026-12-11 the project owner approved opt-in iOS and Android vaults with separate adult passphrases, guardian access to child records, and session-only web. [Storage security review](docs/storage-security-review.md). The current build remains session-only. No persistence, permissions, or network paths were added.
 
-Review branch: [Nutrition trends](https://github.com/belugawhale309/NutriOrbit/compare/codex/regional-catalog...codex/nutrition-trends).
+Review branch: [Nutrition trends PR #8](https://github.com/belugawhale309/NutriOrbit/pull/8).
 
-Next: implement and verify the approved on-device vault, including key handling, atomic writes, deletion, and real-device unlock behavior.
+## Native vault envelope and file storage
+
+- Implemented the versioned authenticated envelope using XChaCha20-Poly1305 and device-bound Argon2id wrapping. Tests use synthetic secrets and data. A Cloud Linux derivation at 64 MiB with three passes and four lanes took 1.35 seconds. [Storage security review](docs/storage-security-review.md)
+- Added native ciphertext files with flushed temporary writes, atomic replacement and deletion, and stale revision rejection within the owning isolate. Temporary directories contain ciphertext. The native adapter must supply a private no-backup location.
+- Dart formatting, Flutter analysis, all 22 tests, and the release web build passed. Tests cover wrong passphrases and device secrets, tampering, vault identity, unknown versions, session locking, competing writes, and deletion. An OSV query found no advisories for the four added hosted packages at their pinned versions.
+- The app is still session-only on every platform. Platform key provisioning, profile unlock and lifecycle integration, migrations, key deletion, and physical-device verification remain open.
+
+Review branch: [Native vault envelope and file storage](https://github.com/belugawhale309/NutriOrbit/compare/codex/nutrition-trends...codex/vault-envelope).
+
+Next: provision per-vault device secrets in Android Keystore and Apple Keychain and verify the no-backup storage boundary before wiring the vault into the diary.
