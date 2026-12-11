@@ -12,6 +12,22 @@ import zipfile
 
 ARCHIVE_SHA256 = "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"
 FOODS = {
+    "167747": ("Raw lemon juice", ["lemon juice"]),
+    "168914": ("Cooked rice noodles", ["rice noodles"]),
+    "168933": ("Dry semolina", ["rava", "sooji", "suji", "ரவை"]),
+    "169655": ("Granulated sugar", ["sugar", "சர்க்கரை"]),
+    "170000": ("Raw onion", ["onion", "வெங்காயம்"]),
+    "170394": ("Boiled carrots", ["carrot", "கேரட்"]),
+    "170397": ("Boiled cauliflower", ["gobi", "cauliflower", "காலிஃபிளவர்"]),
+    "170420": ("Boiled green peas", ["matar", "green peas", "பட்டாணி"]),
+    "170438": ("Boiled potato flesh", ["aloo", "potato", "உருளைக்கிழங்கு"]),
+    "170457": ("Raw tomato", ["tomato", "தக்காளி"]),
+    "170923": ("Cumin seed", ["jeera", "cumin", "சீரகம்"]),
+    "171265": ("Whole milk, 3.25%", ["whole milk", "பால்"]),
+    "171890": ("Brewed coffee", ["black coffee", "காபி"]),
+    "173227": ("Brewed black tea", ["black tea", "தேநீர்"]),
+    "174256": ("Raw dry mung beans", ["whole moong", "pachai payaru", "பச்சைப்பயறு"]),
+    "174288": ("Chickpea flour", ["besan", "gram flour", "கடலை மாவு"]),
     "167763": ("Raw tamarind", ["tamarind pulp", "puli", "புளி"]),
     "168106": ("Papad", ["papadam", "appalam", "அப்பளம்"]),
     "168463": ("Boiled spinach", ["spinach", "pasalai keerai", "பசலைக்கீரை"]),

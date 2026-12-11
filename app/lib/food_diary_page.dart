@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'food_diary.dart';
+import 'indian_menu.dart';
 import 'weighed_recipe_dialog.dart';
 
 class FoodDiaryPage extends StatefulWidget {
@@ -69,6 +70,43 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
       diary.saveRecipe(recipe);
       _search.clear();
     });
+  }
+
+  Future<void> _browseMenus(List<CatalogFood> catalog) async {
+    final diary = widget.diary;
+    final date = widget.date;
+    final item = await Navigator.of(context).push<IndianMenuItem>(
+      MaterialPageRoute(
+        builder: (context) =>
+            IndianMenuBrowser(onSelect: (item) => Navigator.pop(context, item)),
+      ),
+    );
+    if (!mounted ||
+        item == null ||
+        widget.diary != diary ||
+        widget.date != date) {
+      return;
+    }
+    await _logMenuItem(item, catalog);
+  }
+
+  Future<void> _logMenuItem(
+    IndianMenuItem item,
+    List<CatalogFood> catalog,
+  ) async {
+    final diary = widget.diary;
+    final date = widget.date;
+    final recipe = await showDialog<WeighedRecipe>(
+      context: context,
+      builder: (_) => IndianMenuPortion(item: item, catalog: catalog),
+    );
+    if (!mounted ||
+        recipe == null ||
+        widget.diary != diary ||
+        widget.date != date) {
+      return;
+    }
+    setState(() => diary.add(date, recipe, recipe.cookedGrams));
   }
 
   Future<void> _repeatDay(DateTime source) async {
@@ -207,6 +245,10 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
             }
             if (!snapshot.hasData) return const LinearProgressIndicator();
             final catalog = snapshot.data!;
+            final query = _search.text.trim();
+            final menuMatches = query.isEmpty
+                ? const <IndianMenuItem>[]
+                : indianMenu.where((item) => item.matches(query)).toList();
             final foods = [
               ...diary.recipes.where((food) => food.matches(_search.text)),
               ...catalog.where((food) => food.matches(_search.text)),
@@ -215,13 +257,29 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
               children: [
                 Align(
                   alignment: Alignment.centerLeft,
+                  child: FilledButton.icon(
+                    onPressed: () => _browseMenus(catalog),
+                    icon: const Icon(Icons.restaurant_menu),
+                    label: const Text('Browse Indian menus'),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
                   child: OutlinedButton.icon(
                     onPressed: () => _createRecipe(catalog),
                     icon: const Icon(Icons.receipt_long_outlined),
                     label: const Text('Create recipe'),
                   ),
                 ),
-                if (foods.isEmpty) const Text('No matching foods.'),
+                if (foods.isEmpty && menuMatches.isEmpty)
+                  const Text('No matching foods.'),
+                for (final item in menuMatches)
+                  ListTile(
+                    title: Text(item.name),
+                    subtitle: Text(item.meal.label),
+                    trailing: const Icon(Icons.calculate_outlined),
+                    onTap: () => _logMenuItem(item, catalog),
+                  ),
                 for (final food in foods)
                   ListTile(
                     title: Text(food.title),

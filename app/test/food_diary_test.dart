@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nutri_orbit/family_diary.dart';
 import 'package:nutri_orbit/food_diary.dart';
 import 'package:nutri_orbit/food_diary_page.dart';
+import 'package:nutri_orbit/indian_menu.dart';
 import 'package:nutri_orbit/main.dart';
 
 class _CatalogBundle extends CachingAssetBundle {
@@ -21,6 +22,68 @@ class _CatalogBundle extends CachingAssetBundle {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets(
+    'browse regional meals and log milk tea with live sugar calories',
+    (tester) async {
+      final catalog = await tester.runAsync(
+        () => rootBundle.load('assets/sr_legacy_foods.json'),
+      );
+      final diary = FoodDiary();
+      final date = DateTime(2026, 12, 11);
+      final recordIds = CatalogFood.decodeCatalog(
+        utf8.decode(
+          catalog!.buffer.asUint8List(
+            catalog.offsetInBytes,
+            catalog.lengthInBytes,
+          ),
+        ),
+      ).map((food) => food.id).toSet();
+      expect(
+        indianMenu
+            .expand((item) => item.weights.keys)
+            .every(recordIds.contains),
+        isTrue,
+      );
+      await tester.pumpWidget(
+        DefaultAssetBundle(
+          bundle: _CatalogBundle(catalog),
+          child: MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: FoodDiaryPage(date: date, diary: diary),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Browse Indian menus'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('South India'));
+      await tester.tap(find.text('Breakfast'));
+      await tester.pumpAndSettle();
+      expect(find.text('Rava idli'), findsOneWidget);
+      expect(find.text('Besan chilla'), findsNothing);
+      await tester.tap(find.text('Drinks'));
+      await tester.pumpAndSettle();
+      expect(find.text('Milk coffee'), findsOneWidget);
+      await tester.tap(find.text('Milk tea'));
+      await tester.pumpAndSettle();
+      expect(find.text('Estimated 32 kcal · 200.0 g'), findsOneWidget);
+      await tester.ensureVisible(find.text('1 tsp sugar'));
+      await tester.tap(find.text('1 tsp sugar'));
+      await tester.pumpAndSettle();
+      expect(find.text('Estimated 48 kcal · 204.2 g'), findsOneWidget);
+      await tester.tap(find.text('Log serving'));
+      await tester.pumpAndSettle();
+      expect(
+        diary.entriesFor(date).single.amount(Nutrient.energyKcal),
+        closeTo(48.254, 0.001),
+      );
+      expect(find.text('Milk tea'), findsOneWidget);
+    },
+  );
 
   testWidgets('Tamil okra search preserves the source half-cup weight', (
     tester,
@@ -121,7 +184,7 @@ void main() {
       final catalog = CatalogFood.decodeCatalog(
         await rootBundle.loadString('assets/sr_legacy_foods.json'),
       );
-      expect(catalog.map((food) => food.id).toSet(), hasLength(24));
+      expect(catalog.map((food) => food.id).toSet(), hasLength(40));
       final egg = catalog.singleWhere((food) => food.id == 173424);
       expect(egg.matches('boiled eggs'), isTrue);
       expect(egg.matches('வேகவைத்த முட்டை'), isTrue);
@@ -139,7 +202,7 @@ void main() {
       expect(food.portions.single.id, 90621);
       expect(food.portions.single.unit, 'cup');
       expect(food.portions.single.grams, 168);
-      expect(catalog.expand((food) => food.portions), hasLength(38));
+      expect(catalog.expand((food) => food.portions), hasLength(94));
 
       final family = FamilyDiary();
       final guest = family.add(
@@ -265,7 +328,13 @@ void main() {
       final dropdowns = find.byType(DropdownButtonFormField<CatalogFood>);
       await tester.tap(dropdowns.first);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Cooked white rice').last);
+      final riceOption = find.text('Cooked white rice').hitTestable();
+      await tester.scrollUntilVisible(
+        riceOption,
+        100,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(riceOption);
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextFormField).at(1), '158');
       await tester.ensureVisible(find.text('Add ingredient'));
