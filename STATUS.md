@@ -107,3 +107,9 @@ Next: provision per-vault device secrets in Android Keystore and Apple Keychain 
 - Added 20 adjustable presets spanning South Indian and North Indian breakfast, lunch, snacks, dinner, and milk tea and coffee. Added 16 USDA ingredient records, bringing the catalog to 40 foods and 94 source portions.
 - The menu browser filters by region and meal. Food search also finds matching presets. Calories recalculate from the ingredient weights and serving count. Sugar shortcuts use the USDA 4.2 g teaspoon. Menu recipes are illustrative and their preparation and cooked yield can be adjusted.
 - Verified byte-for-byte export, Tamil glyph coverage, Flutter analysis, all 23 tests and the release web build. Chromium verified regional filters and tea and coffee sugar calculations at 320 and 1440 px.
+
+## Indian menu source audit
+
+- Removed unsupported regional pairings and replaced them with 15 recipe references whose cuisine and meal labels are documented by their sources. South Indian dinner includes Adai and Rava dosa, both explicitly described as dinner options by Raks Kitchen.
+- Regional references show their source and open the weighed-recipe editor. Dish-level calorie estimates require actual ingredient weights and cooked yield. Milk tea and coffee retain labeled example weights with adjustable sugar and milk.
+- Independently matched all 40 food descriptions, 240 nutrient values, and 94 household portions to the pinned USDA SR Legacy release. [Menu and nutrition sources](docs/nutrition-sources.md)
