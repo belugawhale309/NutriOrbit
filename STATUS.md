@@ -92,3 +92,8 @@ Review branch: [Nutrition trends PR #8](https://github.com/belugawhale309/NutriO
 Review branch: [Native vault envelope and file storage](https://github.com/belugawhale309/NutriOrbit/compare/codex/nutrition-trends...codex/vault-envelope).
 
 Next: provision per-vault device secrets in Android Keystore and Apple Keychain and verify the no-backup storage boundary before wiring the vault into the diary.
+
+## GitHub Pages preview
+
+- The public repository uses GitHub Actions as its Pages source. The Pages workflow builds only the Flutter web assets with the `/NutriOrbit/` base path and grants deployment permissions to the deploy job.
+- The public preview is for synthetic use and keeps diary entries in session memory.
