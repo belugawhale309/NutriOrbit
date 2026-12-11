@@ -3,9 +3,14 @@ import 'package:flutter/material.dart';
 import 'food_diary.dart';
 
 class WeighedRecipeDialog extends StatefulWidget {
-  const WeighedRecipeDialog({required this.catalog, super.key});
+  const WeighedRecipeDialog({
+    required this.catalog,
+    this.initialTitle = '',
+    super.key,
+  });
 
   final List<CatalogFood> catalog;
+  final String initialTitle;
 
   @override
   State<WeighedRecipeDialog> createState() => _WeighedRecipeDialogState();
@@ -19,7 +24,7 @@ class _IngredientDraft {
 class _WeighedRecipeDialogState extends State<WeighedRecipeDialog> {
   final _form = GlobalKey<FormState>();
   final _ingredients = [_IngredientDraft()];
-  String _title = '';
+  late String _title = widget.initialTitle;
   double? _yield;
 
   void _save() {
@@ -50,9 +55,10 @@ class _WeighedRecipeDialogState extends State<WeighedRecipeDialog> {
           children: [
             const Text(
               'Match each ingredient to its preparation and weigh it in grams. '
-              'Include any oil or other ingredients you eat.',
+              'Include oil, accompaniments, and everything else you eat.',
             ),
             TextFormField(
+              initialValue: widget.initialTitle,
               decoration: const InputDecoration(labelText: 'Recipe name'),
               textCapitalization: TextCapitalization.sentences,
               maxLength: 80,

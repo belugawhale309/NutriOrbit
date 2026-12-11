@@ -15,6 +15,7 @@ enum MenuMeal {
   lunch('Lunch'),
   snacks('Snacks'),
   dinner('Dinner'),
+  main('Main dishes'),
   drinks('Drinks');
 
   const MenuMeal(this.label);
@@ -22,25 +23,36 @@ enum MenuMeal {
 }
 
 class IndianMenuItem {
-  const IndianMenuItem(
+  const IndianMenuItem.recipe(
     this.name,
     this.region,
-    this.meal,
-    this.weights, {
+    this.meals, {
+    required this.sourceName,
+    required this.sourceUrl,
     this.alias = '',
-    this.cookedYield,
-  });
+  }) : drinkWeights = const {};
+
+  const IndianMenuItem.drink(this.name, this.drinkWeights, {this.alias = ''})
+    : region = null,
+      meals = const {MenuMeal.drinks},
+      sourceName = 'USDA FoodData Central',
+      sourceUrl = '';
 
   final String name;
   final MenuRegion? region;
-  final MenuMeal meal;
-  final Map<int, double> weights;
+  final Set<MenuMeal> meals;
+  final String sourceName;
+  final String sourceUrl;
+  final Map<int, double> drinkWeights;
   final String alias;
-  final double? cookedYield;
+
+  String get description => [
+    if (region case final value?) value.label,
+    ...meals.map((meal) => meal.label),
+  ].join(' · ');
 
   bool matches(String query) {
-    final searchable = '$name $alias ${region?.label ?? ''} ${meal.label}'
-        .toLowerCase();
+    final searchable = '$name $alias $description'.toLowerCase();
     return query
         .trim()
         .toLowerCase()
@@ -49,160 +61,147 @@ class IndianMenuItem {
   }
 }
 
-// Grams for one illustrative home-style serving. IDs refer to USDA SR Legacy.
+// Meal labels come from the cited recipe's text, taxonomy, or category.
+const _dassana = 'Dassana’s Veg Recipes';
 const indianMenu = [
-  IndianMenuItem(
+  IndianMenuItem.recipe(
+    'Adai',
+    MenuRegion.south,
+    {MenuMeal.breakfast, MenuMeal.dinner},
+    sourceName: 'Raks Kitchen',
+    sourceUrl: 'https://rakskitchen.net/adai-recipe-how-to-make-adai/',
+    alias: 'அடை Tamil Nadu',
+  ),
+  IndianMenuItem.recipe(
+    'Rava dosa',
+    MenuRegion.south,
+    {MenuMeal.breakfast, MenuMeal.dinner},
+    sourceName: 'Raks Kitchen',
+    sourceUrl:
+        'https://rakskitchen.net/rava-dosa-recipe-how-to-make-rava-dosa-soaking-method/',
+    alias: 'ரவா தோசை semolina dosa',
+  ),
+  IndianMenuItem.recipe(
     'Rava idli',
     MenuRegion.south,
-    MenuMeal.breakfast,
-    {168933: 45, 171284: 55, 170394: 15, 171016: 3, 170929: 1},
+    {MenuMeal.breakfast, MenuMeal.snacks},
+    sourceName: _dassana,
+    sourceUrl:
+        'https://www.vegrecipesofindia.com/rava-idli-recipe-quick-rava-idli/',
     alias: 'ரவா இட்லி steamed semolina',
-    cookedYield: 125,
   ),
-  IndianMenuItem(
-    'Vegetable rava upma',
+  IndianMenuItem.recipe(
+    'Dosa',
     MenuRegion.south,
-    MenuMeal.breakfast,
-    {168933: 50, 170394: 20, 170420: 20, 170000: 15, 171016: 5, 170929: 1},
-    alias: 'உப்புமா semolina',
-    cookedYield: 180,
+    {MenuMeal.breakfast},
+    sourceName: _dassana,
+    sourceUrl:
+        'https://www.vegrecipesofindia.com/dosa-recipe-dosa-batter-recipe/',
+    alias: 'தோசை dosai',
   ),
-  IndianMenuItem(
-    'Moong dal dosa',
+  IndianMenuItem.recipe(
+    'Uttapam',
     MenuRegion.south,
-    MenuMeal.breakfast,
-    {174256: 50, 170000: 15, 171016: 5, 170923: 1},
-    alias: 'pesarattu தோசை',
-    cookedYield: 120,
+    {MenuMeal.breakfast},
+    sourceName: 'Swasthi’s Recipes',
+    sourceUrl: 'https://www.indianhealthyrecipes.com/uttapam-recipe-uthappam/',
+    alias: 'ஊத்தப்பம் uthappam',
   ),
-  IndianMenuItem(
-    'Ven pongal',
+  IndianMenuItem.recipe(
+    'Appam',
     MenuRegion.south,
-    MenuMeal.breakfast,
-    {169757: 125, 174257: 55, 171016: 5, 170923: 1},
-    alias: 'வெண் பொங்கல் rice moong',
+    {MenuMeal.breakfast},
+    sourceName: _dassana,
+    sourceUrl: 'https://www.vegrecipesofindia.com/appam-recipe-kerala-appam/',
+    alias: 'ஆப்பம் palappam Kerala',
   ),
-  IndianMenuItem('Sambar rice', MenuRegion.south, MenuMeal.lunch, {
-    169757: 145,
-    172437: 60,
-    170394: 25,
-    169261: 25,
-    167763: 5,
-    171016: 5,
-    172231: 1,
-  }, alias: 'சாம்பார் சாதம்'),
-  IndianMenuItem('Lemon rice', MenuRegion.south, MenuMeal.lunch, {
-    169757: 160,
-    167747: 12,
-    171016: 6,
-    170929: 1,
-    172231: 1,
-  }, alias: 'எலுமிச்சை சாதம்'),
-  IndianMenuItem('Curd rice', MenuRegion.south, MenuMeal.lunch, {
-    169757: 150,
-    171284: 95,
-    171016: 3,
-    170929: 1,
-  }, alias: 'thayir sadam தயிர் சாதம்'),
-  IndianMenuItem(
-    'Chickpea sundal',
+  IndianMenuItem.recipe(
+    'Lemon rice',
     MenuRegion.south,
-    MenuMeal.snacks,
-    {173757: 100, 170169: 12, 171016: 4, 170929: 1},
-    alias: 'சுண்டல் kondakadalai',
+    {MenuMeal.breakfast, MenuMeal.lunch},
+    sourceName: _dassana,
+    sourceUrl: 'https://www.vegrecipesofindia.com/lemon-rice/',
+    alias: 'எலுமிச்சை சாதம் chitranna',
   ),
-  IndianMenuItem(
-    'Egg poriyal with chapati',
+  IndianMenuItem.recipe(
+    'Sambar rice',
     MenuRegion.south,
-    MenuMeal.dinner,
-    {173424: 100, 170000: 30, 171016: 5, 172231: 1, 171844: 68},
-    alias: 'முட்டை பொரியல்',
+    {MenuMeal.main},
+    sourceName: _dassana,
+    sourceUrl:
+        'https://www.vegrecipesofindia.com/sambar-rice-recipe-sambar-sadam/',
+    alias: 'சாம்பார் சாதம் Tamil Nadu',
   ),
-  IndianMenuItem(
-    'Rice noodles with coconut',
+  IndianMenuItem.recipe(
+    'Curd rice',
     MenuRegion.south,
-    MenuMeal.dinner,
-    {168914: 145, 170169: 20, 171016: 4, 170929: 1},
-    alias: 'தேங்காய்',
+    {MenuMeal.main},
+    sourceName: _dassana,
+    sourceUrl: 'https://www.vegrecipesofindia.com/curd-rice/',
+    alias: 'தயிர் சாதம் thayir sadam',
   ),
-  IndianMenuItem(
+  IndianMenuItem.recipe(
     'Besan chilla',
     MenuRegion.north,
-    MenuMeal.breakfast,
-    {174288: 55, 170000: 20, 170457: 20, 171016: 5, 170923: 1},
+    {MenuMeal.breakfast, MenuMeal.snacks},
+    sourceName: _dassana,
+    sourceUrl:
+        'https://www.vegrecipesofindia.com/besan-cheela-recipe-besan-chilla/',
     alias: 'cheela chickpea pancake',
-    cookedYield: 150,
   ),
-  IndianMenuItem('Paratha with curd', MenuRegion.north, MenuMeal.breakfast, {
-    174076: 79,
-    171284: 80,
-  }, alias: 'dahi paratha'),
-  IndianMenuItem('Dal chawal', MenuRegion.north, MenuMeal.lunch, {
-    172421: 120,
-    169757: 150,
-    170457: 25,
-    170000: 20,
-    171016: 5,
-    170923: 1,
-  }, alias: 'lentil rice'),
-  IndianMenuItem(
-    'Chana masala with rice',
+  IndianMenuItem.recipe(
+    'Aloo paratha',
     MenuRegion.north,
-    MenuMeal.lunch,
-    {
-      173757: 120,
-      169757: 135,
-      170457: 60,
-      170000: 30,
-      171016: 6,
-      170923: 1,
-      172231: 1,
-    },
-    alias: 'chole chickpea',
+    {MenuMeal.breakfast, MenuMeal.lunch, MenuMeal.dinner},
+    sourceName: _dassana,
+    sourceUrl:
+        'https://www.vegrecipesofindia.com/aloo-paratha-indian-bread-stuffed-with-potato-filling/',
+    alias: 'Punjabi stuffed potato flatbread',
   ),
-  IndianMenuItem('Chana chaat', MenuRegion.north, MenuMeal.snacks, {
-    173757: 100,
-    170000: 20,
-    170457: 30,
-    167747: 8,
-    169997: 4,
-  }, alias: 'chickpea snack'),
-  IndianMenuItem('Aloo chaat', MenuRegion.north, MenuMeal.snacks, {
-    170438: 120,
-    170000: 20,
-    167747: 10,
-    171016: 5,
-    170923: 1,
-  }, alias: 'potato snack'),
-  IndianMenuItem('Aloo gobi with roti', MenuRegion.north, MenuMeal.dinner, {
-    170438: 85,
-    170397: 85,
-    170000: 20,
-    170457: 30,
-    171016: 6,
-    170923: 1,
-    172231: 1,
-    171844: 68,
-  }),
-  IndianMenuItem('Aloo matar with roti', MenuRegion.north, MenuMeal.dinner, {
-    170438: 100,
-    170420: 80,
-    170457: 50,
-    170000: 25,
-    171016: 6,
-    170923: 1,
-    171844: 68,
-  }),
-  IndianMenuItem('Milk tea', null, MenuMeal.drinks, {
+  IndianMenuItem.recipe(
+    'Chana masala',
+    MenuRegion.north,
+    {MenuMeal.main},
+    sourceName: _dassana,
+    sourceUrl: 'https://www.vegrecipesofindia.com/chana-masala-recipe/',
+    alias: 'Punjabi chole chickpea',
+  ),
+  IndianMenuItem.recipe(
+    'Aloo chaat',
+    MenuRegion.north,
+    {MenuMeal.snacks},
+    sourceName: _dassana,
+    sourceUrl: 'https://www.vegrecipesofindia.com/aloo-chaat-recipe/',
+    alias: 'potato snack',
+  ),
+  IndianMenuItem.recipe(
+    'Punjabi aloo samosa',
+    MenuRegion.north,
+    {MenuMeal.snacks},
+    sourceName: _dassana,
+    sourceUrl:
+        'https://www.vegrecipesofindia.com/samosa-recipe-punjabi-samosa/',
+    alias: 'samosa',
+  ),
+  IndianMenuItem.recipe(
+    'Aloo gobi',
+    MenuRegion.north,
+    {MenuMeal.dinner, MenuMeal.main},
+    sourceName: _dassana,
+    sourceUrl:
+        'https://www.vegrecipesofindia.com/aloo-gobi-recipe-punjabialoo-gobi/',
+    alias: 'Punjabi potato cauliflower',
+  ),
+  IndianMenuItem.drink('Milk tea', {
     173227: 150,
     171265: 50,
     169655: 0,
-  }, alias: 'chai milk tea பால் தேநீர்'),
-  IndianMenuItem('Milk coffee', null, MenuMeal.drinks, {
+  }, alias: 'chai பால் தேநீர்'),
+  IndianMenuItem.drink('Milk coffee', {
     171890: 120,
     171265: 80,
     169655: 0,
-  }, alias: 'filter coffee பால் காபி'),
+  }, alias: 'பால் காபி'),
 ];
 
 class IndianMenuBrowser extends StatefulWidget {
@@ -222,7 +221,7 @@ class _IndianMenuBrowserState extends State<IndianMenuBrowser> {
     final matching = indianMenu.where(
       (item) =>
           (_region == null || item.region == null || item.region == _region) &&
-          (_meal == null || item.meal == _meal),
+          (_meal == null || item.meals.contains(_meal)),
     );
     return Scaffold(
       appBar: AppBar(title: const Text('Indian menus')),
@@ -267,12 +266,7 @@ class _IndianMenuBrowserState extends State<IndianMenuBrowser> {
               for (final item in matching)
                 ListTile(
                   title: Text(item.name),
-                  subtitle: Text(
-                    [
-                      if (item.region case final region?) region.label,
-                      item.meal.label,
-                    ].join(' · '),
-                  ),
+                  subtitle: Text(item.description),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => widget.onSelect(item),
                 ),
@@ -301,15 +295,9 @@ class _IndianMenuPortionState extends State<IndianMenuPortion> {
   final _form = GlobalKey<FormState>();
   late final _foods = {for (final food in widget.catalog) food.id: food};
   late final _weights = {
-    for (final entry in widget.item.weights.entries)
+    for (final entry in widget.item.drinkWeights.entries)
       entry.key: TextEditingController(text: _format(entry.value)),
   };
-  late final _cooked = TextEditingController(
-    text: _format(
-      widget.item.cookedYield ??
-          widget.item.weights.values.fold(0.0, (a, b) => a + b),
-    ),
-  );
   double _servings = 1;
 
   String _format(double value) =>
@@ -320,7 +308,6 @@ class _IndianMenuPortionState extends State<IndianMenuPortion> {
     for (final controller in _weights.values) {
       controller.dispose();
     }
-    _cooked.dispose();
     super.dispose();
   }
 
@@ -339,9 +326,7 @@ class _IndianMenuPortionState extends State<IndianMenuPortion> {
       if (grams == null || food == null) return null;
       if (grams > 0) ingredients.add((food: food, grams: grams * _servings));
     }
-    final yieldGrams = widget.item.meal == MenuMeal.drinks
-        ? ingredients.fold(0.0, (sum, line) => sum + line.grams)
-        : (_grams(_cooked.text) ?? 0) * _servings;
+    final yieldGrams = ingredients.fold(0.0, (sum, line) => sum + line.grams);
     if (ingredients.isEmpty || !WeighedRecipe.validYield(yieldGrams)) {
       return null;
     }
@@ -371,7 +356,7 @@ class _IndianMenuPortionState extends State<IndianMenuPortion> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const Text(
-              'Illustrative recipe using USDA ingredients. Adjust grams for your preparation. Use 0 to omit an ingredient.',
+              'Example drink quantities. Adjust the grams to match your cup. Use 0 for ingredients you leave out.',
             ),
             const SizedBox(height: 8),
             for (final entry in _weights.entries)
@@ -403,19 +388,6 @@ class _IndianMenuPortionState extends State<IndianMenuPortion> {
                       ),
                     ),
                 ],
-              ),
-            if (widget.item.meal != MenuMeal.drinks)
-              TextFormField(
-                controller: _cooked,
-                decoration: const InputDecoration(
-                  labelText: 'Cooked serving weight (g)',
-                ),
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                onChanged: (_) => setState(() {}),
-                validator: (value) =>
-                    (_grams(value) ?? 0) < 1 ? 'Enter 1 to 5,000 g.' : null,
               ),
             DropdownButtonFormField<double>(
               initialValue: _servings,

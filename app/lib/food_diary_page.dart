@@ -59,11 +59,15 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
     });
   }
 
-  Future<void> _createRecipe(List<CatalogFood> catalog) async {
+  Future<void> _createRecipe(
+    List<CatalogFood> catalog, {
+    String initialTitle = '',
+  }) async {
     final diary = widget.diary;
     final recipe = await showDialog<WeighedRecipe>(
       context: context,
-      builder: (_) => WeighedRecipeDialog(catalog: catalog),
+      builder: (_) =>
+          WeighedRecipeDialog(catalog: catalog, initialTitle: initialTitle),
     );
     if (!mounted || recipe == null || widget.diary != diary) return;
     setState(() {
@@ -96,6 +100,47 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
   ) async {
     final diary = widget.diary;
     final date = widget.date;
+    if (item.sourceUrl.isNotEmpty) {
+      final buildRecipe = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          scrollable: true,
+          title: Text(item.name),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(item.description),
+              const SizedBox(height: 8),
+              Text('Recipe reference from ${item.sourceName}'),
+              SelectableText(item.sourceUrl),
+              const SizedBox(height: 12),
+              const Text(
+                'Calories depend on your ingredients and cooked yield. '
+                'Use your own weights and include everything you eat.',
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Close'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Build weighed recipe'),
+            ),
+          ],
+        ),
+      );
+      if (mounted &&
+          buildRecipe == true &&
+          widget.diary == diary &&
+          widget.date == date) {
+        await _createRecipe(catalog, initialTitle: item.name);
+      }
+      return;
+    }
     final recipe = await showDialog<WeighedRecipe>(
       context: context,
       builder: (_) => IndianMenuPortion(item: item, catalog: catalog),
@@ -276,8 +321,12 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
                 for (final item in menuMatches)
                   ListTile(
                     title: Text(item.name),
-                    subtitle: Text(item.meal.label),
-                    trailing: const Icon(Icons.calculate_outlined),
+                    subtitle: Text(item.description),
+                    trailing: Icon(
+                      item.sourceUrl.isEmpty
+                          ? Icons.calculate_outlined
+                          : Icons.menu_book_outlined,
+                    ),
                     onTap: () => _logMenuItem(item, catalog),
                   ),
                 for (final food in foods)

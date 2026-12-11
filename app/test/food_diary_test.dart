@@ -41,7 +41,7 @@ void main() {
       ).map((food) => food.id).toSet();
       expect(
         indianMenu
-            .expand((item) => item.weights.keys)
+            .expand((item) => item.drinkWeights.keys)
             .every(recordIds.contains),
         isTrue,
       );
@@ -61,6 +61,12 @@ void main() {
       await tester.tap(find.text('Browse Indian menus'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('South India'));
+      await tester.tap(find.text('Dinner'));
+      await tester.pumpAndSettle();
+      expect(find.text('Adai'), findsOneWidget);
+      expect(find.text('Rava dosa'), findsOneWidget);
+      expect(find.text('Egg poriyal with chapati'), findsNothing);
+      expect(find.text('Rice noodles with coconut'), findsNothing);
       await tester.tap(find.text('Breakfast'));
       await tester.pumpAndSettle();
       expect(find.text('Rava idli'), findsOneWidget);
@@ -82,6 +88,21 @@ void main() {
         closeTo(48.254, 0.001),
       );
       expect(find.text('Milk tea'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'adai');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Adai'));
+      await tester.pumpAndSettle();
+      expect(find.text('Recipe reference from Raks Kitchen'), findsOneWidget);
+      expect(find.textContaining('Estimated '), findsNothing);
+      await tester.tap(find.text('Build weighed recipe'));
+      await tester.pumpAndSettle();
+      expect(find.text('New weighed recipe'), findsOneWidget);
+      expect(
+        tester
+            .widget<TextFormField>(find.byType(TextFormField).first)
+            .initialValue,
+        'Adai',
+      );
     },
   );
 
