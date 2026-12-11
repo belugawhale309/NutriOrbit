@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'hydration_log.dart';
+import 'family_diary.dart';
+import 'resting_energy_dialog.dart';
 
 void main() => runApp(const NutriOrbit());
 
@@ -25,7 +26,8 @@ class NutriOrbit extends StatelessWidget {
 
 enum OrbitPage {
   today('Today', Icons.today_outlined),
-  hydration('Hydration', Icons.water_drop_outlined);
+  hydration('Hydration', Icons.water_drop_outlined),
+  family('Family', Icons.people_outline);
 
   const OrbitPage(this.label, this.icon);
   final String label;
@@ -40,7 +42,8 @@ class OrbitHome extends StatefulWidget {
 }
 
 class _OrbitHomeState extends State<OrbitHome> {
-  final _log = HydrationLog();
+  final _family = FamilyDiary();
+  FamilyProfile _profile = FamilyDiary.self;
   DateTime _day = DateUtils.dateOnly(DateTime.now());
   OrbitPage _page = OrbitPage.today;
 
@@ -57,11 +60,103 @@ class _OrbitHomeState extends State<OrbitHome> {
     if (mounted && day != null) setState(() => _day = day);
   }
 
+  Future<void> _addProfile() async {
+    final profile = await showDialog<FamilyProfile>(
+      context: context,
+      builder: (_) => _ProfileDialog(family: _family),
+    );
+    if (mounted && profile != null) setState(() => _profile = profile);
+  }
+
+  Future<void> _removeProfile(FamilyProfile profile) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Remove ${profile.name}?'),
+        content: const Text('This deletes their entries for this session.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Remove profile'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirmed != true) return;
+    setState(() {
+      _family.remove(profile.id);
+      if (_profile.id == profile.id) _profile = FamilyDiary.self;
+    });
+  }
+
+  Widget _familyPage() => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Align(
+        alignment: Alignment.centerLeft,
+        child: FilledButton.icon(
+          onPressed: _addProfile,
+          icon: const Icon(Icons.person_add_alt_1_outlined),
+          label: const Text('Add profile'),
+        ),
+      ),
+      const SizedBox(height: 16),
+      if (_profile.role == ProfileRole.adult)
+        Align(
+          alignment: Alignment.centerLeft,
+          child: OutlinedButton(
+            onPressed: () => showDialog<void>(
+              context: context,
+              builder: (_) => const RestingEnergyDialog(),
+            ),
+            child: const Text('Estimate resting energy'),
+          ),
+        ),
+      for (final profile in _family.profiles)
+        ListTile(
+          selected: _profile.id == profile.id,
+          leading: Icon(
+            profile.role == ProfileRole.child
+                ? Icons.child_care_outlined
+                : Icons.person_outline,
+          ),
+          title: Text(profile.name),
+          subtitle: Text(
+            profile.role == ProfileRole.child ? 'Child habits' : 'Adult diary',
+          ),
+          trailing: profile.id == FamilyDiary.self.id
+              ? null
+              : IconButton(
+                  tooltip: 'Remove ${profile.name}',
+                  onPressed: () => _removeProfile(profile),
+                  icon: const Icon(Icons.delete_outline),
+                ),
+          onTap: () => setState(() => _profile = profile),
+        ),
+    ],
+  );
+
+  Widget _childHabit() => _GlassPanel(
+    child: CheckboxListTile(
+      contentPadding: EdgeInsets.zero,
+      title: const Text('Drank water'),
+      value: _family.waterHabit(_profile.id, _day),
+      onChanged: (value) => setState(
+        () => _family.setWaterHabit(_profile.id, _day, value ?? false),
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 780;
     final date = MaterialLocalizations.of(context).formatFullDate(_day);
-    final total = _log.totalFor(_day);
+    final isAdult = _profile.role == ProfileRole.adult;
+    final total = isAdult ? _family.waterTotal(_profile.id, _day) : 0;
     final today = _page == OrbitPage.today;
     final content = Align(
       alignment: Alignment.topCenter,
@@ -72,62 +167,85 @@ class _OrbitHomeState extends State<OrbitHome> {
           children: [
             Text(_page.label, style: Theme.of(context).textTheme.headlineLarge),
             const SizedBox(height: 12),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: OutlinedButton.icon(
-                onPressed: _selectDate,
-                icon: const Icon(Icons.calendar_month_outlined),
-                label: Text(date),
+            if (_page == OrbitPage.family)
+              _familyPage()
+            else ...[
+              Text(
+                _profile.name,
+                style: Theme.of(context).textTheme.titleMedium,
               ),
-            ),
-            const SizedBox(height: 24),
-            _GlassPanel(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const ExcludeSemantics(child: _Orbit()),
-                  const SizedBox(height: 24),
-                  Text(
-                    'Water logged',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: 6),
-                  Semantics(
-                    liveRegion: true,
-                    child: Text(
-                      '$total mL',
-                      style: Theme.of(context).textTheme.displaySmall,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  if (today)
-                    FilledButton.icon(
-                      onPressed: () => _navigate(OrbitPage.hydration.index),
-                      icon: const Icon(Icons.add),
-                      label: const Text('Log water'),
-                    )
-                  else
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 8,
-                      children: [
-                        for (final amount in [200, 500])
-                          FilledButton(
-                            onPressed: () =>
-                                setState(() => _log.adjust(_day, amount)),
-                            child: Text('Add $amount mL'),
-                          ),
-                        OutlinedButton(
-                          onPressed: total == 0
-                              ? null
-                              : () => setState(() => _log.adjust(_day, -200)),
-                          child: const Text('Remove up to 200 mL'),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton.icon(
+                  onPressed: _selectDate,
+                  icon: const Icon(Icons.calendar_month_outlined),
+                  label: Text(date),
+                ),
+              ),
+              const SizedBox(height: 24),
+              if (!isAdult)
+                _childHabit()
+              else
+                _GlassPanel(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const ExcludeSemantics(child: _Orbit()),
+                      const SizedBox(height: 24),
+                      Text(
+                        'Water logged',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 6),
+                      Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          '$total mL',
+                          style: Theme.of(context).textTheme.displaySmall,
                         ),
-                      ],
-                    ),
-                ],
-              ),
-            ),
+                      ),
+                      const SizedBox(height: 24),
+                      if (today)
+                        FilledButton.icon(
+                          onPressed: () => _navigate(OrbitPage.hydration.index),
+                          icon: const Icon(Icons.add),
+                          label: const Text('Log water'),
+                        )
+                      else
+                        Wrap(
+                          spacing: 12,
+                          runSpacing: 8,
+                          children: [
+                            for (final amount in [200, 500])
+                              FilledButton(
+                                onPressed: () => setState(
+                                  () => _family.adjustWater(
+                                    _profile.id,
+                                    _day,
+                                    amount,
+                                  ),
+                                ),
+                                child: Text('Add $amount mL'),
+                              ),
+                            OutlinedButton(
+                              onPressed: total == 0
+                                  ? null
+                                  : () => setState(
+                                      () => _family.adjustWater(
+                                        _profile.id,
+                                        _day,
+                                        -200,
+                                      ),
+                                    ),
+                              child: const Text('Remove up to 200 mL'),
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
+                ),
+            ],
             const SizedBox(height: 16),
             Text(
               'This session’s entries clear when the app closes or reloads.',
@@ -182,6 +300,98 @@ class _OrbitHomeState extends State<OrbitHome> {
               : content,
         ),
       ),
+    );
+  }
+}
+
+class _ProfileDialog extends StatefulWidget {
+  const _ProfileDialog({required this.family});
+  final FamilyDiary family;
+
+  @override
+  State<_ProfileDialog> createState() => _ProfileDialogState();
+}
+
+class _ProfileDialogState extends State<_ProfileDialog> {
+  final _form = GlobalKey<FormState>();
+  final _name = TextEditingController();
+  ProfileRole _role = ProfileRole.adult;
+  bool _consented = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (!_form.currentState!.validate()) return;
+    final profile = widget.family.add(
+      name: _name.text,
+      role: _role,
+      hasConsent: _consented,
+    );
+    Navigator.pop(context, profile);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      scrollable: true,
+      title: const Text('Add a family profile'),
+      content: Form(
+        key: _form,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextFormField(
+              controller: _name,
+              decoration: const InputDecoration(labelText: 'Nickname'),
+              maxLength: 40,
+              validator: (input) => FamilyDiary.validateName(input ?? ''),
+            ),
+            DropdownButtonFormField<ProfileRole>(
+              initialValue: _role,
+              decoration: const InputDecoration(labelText: 'Profile type'),
+              items: const [
+                DropdownMenuItem(
+                  value: ProfileRole.adult,
+                  child: Text('Adult'),
+                ),
+                DropdownMenuItem(
+                  value: ProfileRole.child,
+                  child: Text('Child'),
+                ),
+              ],
+              onChanged: (role) => setState(() {
+                _role = role ?? ProfileRole.adult;
+                _consented = false;
+              }),
+            ),
+            const SizedBox(height: 12),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(
+                _role == ProfileRole.adult
+                    ? 'This adult agrees to a separate diary.'
+                    : 'I am this child’s parent or guardian and agree to habit tracking.',
+              ),
+              value: _consented,
+              onChanged: (value) => setState(() => _consented = value ?? false),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: _consented ? _submit : null,
+          child: const Text('Create profile'),
+        ),
+      ],
     );
   }
 }
