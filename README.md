@@ -1,2 +1,2 @@
 # NutriOrbit
-NutriOrbit personal AI based nutrition, body weight , calorie tracker 
+Family nutrition and wellness development handoff. Open prototype/index.html for the original browser prototype. Import this folder into a new private GitHub repository, connect it to Codex, and start with CODEX_TASK.md. AGENTS.md provides persistent repository guidance, PLANS.md defines milestones, STATUS.md tracks verified progress. Prototype is not production-ready and should use synthetic data only.
