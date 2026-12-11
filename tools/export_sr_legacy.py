@@ -12,6 +12,8 @@ import zipfile
 
 ARCHIVE_SHA256 = "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"
 FOODS = {
+    "169757": ("Cooked white rice", ["long-grain rice", "sadham", "சாதம்"]),
+    "171016": ("Sesame cooking oil", ["gingelly oil", "nallennai", "நல்லெண்ணெய்"]),
     "171844": ("Plain chapati or roti", ["chapathi", "roti", "சப்பாத்தி", "ரொட்டி"]),
     "171845": ("Plain naan", ["naan", "நான்"]),
     "172421": ("Boiled lentils", ["lentil", "paruppu", "பருப்பு"]),
@@ -70,7 +72,7 @@ def export(archive_path):
             grams = float(row["gram_weight"])
             if (row["amount"] != "1" or row["measure_unit_id"] != "9999"
                     or row["portion_description"] or row["footnote"]
-                    or label not in {"cup", "tbsp", "piece"}
+                    or label not in {"cup", "tbsp", "tablespoon", "tsp", "piece"}
                     or not math.isfinite(grams) or not 0 < grams <= 10000):
                 raise ValueError(f"Review portion {row['id']} for FDC {food_id}")
             portions[food_id].append({

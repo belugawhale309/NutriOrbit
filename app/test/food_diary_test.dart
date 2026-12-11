@@ -84,7 +84,7 @@ void main() {
       final catalog = CatalogFood.decodeCatalog(
         await rootBundle.loadString('assets/sr_legacy_foods.json'),
       );
-      expect(catalog.map((food) => food.id).toSet(), hasLength(9));
+      expect(catalog.map((food) => food.id).toSet(), hasLength(11));
       final food = catalog.singleWhere((food) => food.id == 172437);
       expect(food.matches('துவரம் பருப்பு'), isTrue);
       expect(food.matches('RED GRAM'), isTrue);
@@ -93,7 +93,7 @@ void main() {
       expect(food.portions.single.id, 90621);
       expect(food.portions.single.unit, 'cup');
       expect(food.portions.single.grams, 168);
-      expect(catalog.expand((food) => food.portions), hasLength(10));
+      expect(catalog.expand((food) => food.portions), hasLength(14));
 
       final family = FamilyDiary();
       final guest = family.add(
@@ -180,6 +180,81 @@ void main() {
       await tester.tap(find.byTooltip('Remove Boiled pigeon peas'));
       await tester.pumpAndSettle();
       expect(find.text('No food logged for this date.'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'weighed recipe retains USDA ingredients and scales by cooked yield',
+    (tester) async {
+      final catalog = await tester.runAsync(
+        () => rootBundle.load('assets/sr_legacy_foods.json'),
+      );
+      final family = FamilyDiary();
+      final date = DateTime(2026, 12, 11);
+      final diary = family.foodDiary(FamilyDiary.self.id);
+      final other = family.add(
+        name: 'Other',
+        role: ProfileRole.adult,
+        hasConsent: true,
+      );
+      await tester.pumpWidget(
+        DefaultAssetBundle(
+          bundle: _CatalogBundle(catalog!),
+          child: MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: FoodDiaryPage(date: date, diary: diary),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Create recipe'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byType(TextFormField).first,
+        'Rice with sesame oil',
+      );
+      final dropdowns = find.byType(DropdownButtonFormField<CatalogFood>);
+      await tester.tap(dropdowns.first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cooked white rice').last);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField).at(1), '158');
+      await tester.ensureVisible(find.text('Add ingredient'));
+      await tester.tap(find.text('Add ingredient'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(dropdowns.at(1));
+      await tester.tap(dropdowns.at(1));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Sesame cooking oil').last);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byType(TextFormField).at(2));
+      await tester.enterText(find.byType(TextFormField).at(2), '4.5');
+      await tester.ensureVisible(find.byType(TextFormField).at(3));
+      await tester.enterText(find.byType(TextFormField).at(3), '162.5');
+      await tester.tap(find.text('Save recipe'));
+      await tester.pumpAndSettle();
+      final recipe = diary.recipes.single;
+      expect(family.foodDiary(other.id).recipes, isEmpty);
+      expect(recipe.ingredients.map((item) => item.food.id), [169757, 171016]);
+      expect(recipe.per100G[Nutrient.energyKcal], closeTo(150.88, 0.001));
+      expect(() => diary.add(date, recipe, 163), throwsArgumentError);
+      await tester.tap(find.text(recipe.title));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('FDC 171016'), findsOneWidget);
+      await tester.enterText(find.byType(TextFormField), '81.25');
+      await tester.tap(find.text('Log food'));
+      await tester.pumpAndSettle();
+      expect(
+        diary.entriesFor(date).single.amount(Nutrient.energyKcal),
+        closeTo(122.59, 0.001),
+      );
+      expect(diary.repeatDay(date, DateTime(2026, 12, 12)), isTrue);
+      diary.removeRecipe(recipe);
+      expect(diary.recipes, isEmpty);
+      expect(diary.entriesFor(date).single.food, same(recipe));
     },
   );
 }

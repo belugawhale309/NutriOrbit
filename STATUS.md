@@ -43,7 +43,7 @@ Review branch: [Licensed food catalog PR #3](https://github.com/belugawhale309/N
 - Reproduced the updated JSON byte for byte. Dart format, lockfile enforcement, Flutter analysis, all 14 tests and the release web build passed. Chromium exercised Tamil search, logging 175 g of boiled pigeon peas and editing that entry to the USDA cup weight of 168 g at 320 and 1440 px. Both runs had no layout overflow, failed HTTP responses, page errors or third-party requests.
 - The diff adds no dependencies, permissions, network requests, or persistent storage. Flutter tests and browser validation required loopback socket access. The catalog and household measures are bundled.
 
-Review branch: [Household measures and portion editing PR #4](https://github.com/belugawhale309/NutriOrbit/pull/4).
+Review branch: [Household measures and portion editing PR #4](https://github.com/belugawhale309/NutriOrbit/pull/4). Web, Android debug and iOS simulator jobs passed on [GitHub Actions](https://github.com/belugawhale309/NutriOrbit/actions/runs/48691586573).
 
 ## Repeat a logged day
 
@@ -52,6 +52,16 @@ Review branch: [Household measures and portion editing PR #4](https://github.com
 - The release web build passed. Chromium verified logging a portion on an earlier date and repeating it on a new date at 320 and 1440 px, with no horizontal overflow, failed HTTP responses, page errors or third-party requests.
 - The feature adds no dependencies, permission requests, data transfers or persistent storage.
 
-Review branch: [Repeat a logged day](https://github.com/belugawhale309/NutriOrbit/compare/codex/household-portions...codex/repeat-food-day).
+Review branch: [Repeat a logged day PR #5](https://github.com/belugawhale309/NutriOrbit/pull/5).
 
-Next: support weighed recipes with sourced ingredients and cooked yield, and review the encrypted storage design before saving sensitive data.
+## Weighed recipes
+
+- Adult profiles can save a recipe made from weighed catalog ingredients and its measured cooked yield. Logging a portion scales its six nutrient estimates by the portion's fraction of the yield. Logged and repeated meals retain the recipe's ingredient details even if its reusable copy is removed.
+- Added USDA unsalted cooked white rice and sesame cooking oil, bringing the catalog to eleven records and fourteen verified portions. Regenerating the JSON from the pinned archive produced an exact match. The bundled Tamil font covers all catalog aliases.
+- Dart formatting, Flutter analysis, all 16 tests, and the release web build passed. The recipe widget test logs 81.25 g of a 162.5 g batch and verifies 122.59 kcal, profile isolation, provenance, and retention of logged entries after recipe removal.
+- Chromium confirmed creating a recipe and logging half the weighed batch at 320 and 1440 px. Both runs had no horizontal overflow, failed HTTP responses, page errors, or third-party requests.
+- Recipe nutrition assumes the listed ingredients are retained. The editor shows the source preparation for each ingredient and explains the effect of draining or discarding ingredients. Saved recipes remain session-only. This change introduces no dependencies, data transfers or runtime permissions.
+
+Review branch: [Weighed recipes](https://github.com/belugawhale309/NutriOrbit/compare/codex/repeat-food-day...codex/weighed-recipes).
+
+Next: expand sourcing for specific preparations and review the encrypted storage design before saving sensitive data.

@@ -1,5 +1,65 @@
 [
   {
+    "fdcId": 169757,
+    "title": "Cooked white rice",
+    "description": "Rice, white, long-grain, regular, unenriched, cooked without salt",
+    "aliases": [
+      "long-grain rice",
+      "sadham",
+      "சாதம்"
+    ],
+    "per100G": {
+      "carbohydrateG": 28.17,
+      "energyKcal": 130.0,
+      "fatG": 0.28,
+      "fibreG": 0.4,
+      "proteinG": 2.69,
+      "sodiumMg": 1.0
+    },
+    "portions": [
+      {
+        "id": 85462,
+        "unit": "cup",
+        "grams": 158.0
+      }
+    ]
+  },
+  {
+    "fdcId": 171016,
+    "title": "Sesame cooking oil",
+    "description": "Oil, sesame, salad or cooking",
+    "aliases": [
+      "gingelly oil",
+      "nallennai",
+      "நல்லெண்ணெய்"
+    ],
+    "per100G": {
+      "carbohydrateG": 0.0,
+      "energyKcal": 884.0,
+      "fatG": 100.0,
+      "fibreG": 0.0,
+      "proteinG": 0.0,
+      "sodiumMg": 0.0
+    },
+    "portions": [
+      {
+        "id": 87777,
+        "unit": "tablespoon",
+        "grams": 13.6
+      },
+      {
+        "id": 87778,
+        "unit": "cup",
+        "grams": 218.0
+      },
+      {
+        "id": 87779,
+        "unit": "tsp",
+        "grams": 4.5
+      }
+    ]
+  },
+  {
     "fdcId": 171844,
     "title": "Plain chapati or roti",
     "description": "Bread, chapati or roti, plain, commercially prepared",

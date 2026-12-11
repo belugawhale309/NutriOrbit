@@ -23,7 +23,21 @@ class FoodPortion {
   final double grams;
 }
 
-class CatalogFood {
+sealed class FoodItem {
+  String get title;
+  String get description;
+  Map<Nutrient, double> get per100G;
+  List<FoodPortion> get portions => const [];
+  List<String> get aliases => const [];
+
+  bool matches(String input) {
+    final searchable = [title, description, ...aliases].join(' ').toLowerCase();
+    final words = input.trim().toLowerCase().split(RegExp(r'\s+'));
+    return words.every(searchable.contains);
+  }
+}
+
+class CatalogFood extends FoodItem {
   CatalogFood._(
     this.id,
     this.title,
@@ -34,10 +48,15 @@ class CatalogFood {
   );
 
   final int id;
+  @override
   final String title;
+  @override
   final String description;
+  @override
   final List<String> aliases;
+  @override
   final Map<Nutrient, double> per100G;
+  @override
   final List<FoodPortion> portions;
 
   static List<CatalogFood> decodeCatalog(String input) {
@@ -72,17 +91,56 @@ class CatalogFood {
       }),
     );
   }
+}
 
-  bool matches(String input) {
-    final searchable = [title, description, ...aliases].join(' ').toLowerCase();
-    final words = input.trim().toLowerCase().split(RegExp(r'\s+'));
-    return words.every(searchable.contains);
+typedef RecipeIngredient = ({CatalogFood food, double grams});
+
+class WeighedRecipe extends FoodItem {
+  WeighedRecipe({
+    required String title,
+    required Iterable<RecipeIngredient> ingredients,
+    required this.cookedGrams,
+  }) : title = title.trim(),
+       ingredients = List.unmodifiable(ingredients) {
+    if (!validTitle(this.title) ||
+        !validYield(cookedGrams) ||
+        this.ingredients.isEmpty ||
+        this.ingredients.length > maxIngredients ||
+        this.ingredients.any(
+          (ingredient) => !FoodDiary.validPortion(ingredient.grams),
+        )) {
+      throw ArgumentError('Invalid recipe name, ingredients or cooked yield.');
+    }
+    per100G = Map.unmodifiable({
+      for (final nutrient in Nutrient.values)
+        nutrient: this.ingredients.fold<double>(
+          0,
+          (total, item) =>
+              total + item.food.per100G[nutrient]! * item.grams / cookedGrams,
+        ),
+    });
   }
+
+  static const maxIngredients = 20;
+  static bool validTitle(String title) =>
+      title.trim().isNotEmpty && title.trim().length <= 80;
+  static bool validYield(double? grams) =>
+      grams != null && grams >= 1 && FoodDiary.validPortion(grams);
+
+  @override
+  final String title;
+  final List<RecipeIngredient> ingredients;
+  final double cookedGrams;
+  @override
+  late final Map<Nutrient, double> per100G;
+  @override
+  String get description =>
+      'Weighed recipe · ${ingredients.length} ingredient${ingredients.length == 1 ? '' : 's'} · $cookedGrams g cooked';
 }
 
 class FoodEntry {
   const FoodEntry._(this.food, this.grams);
-  final CatalogFood food;
+  final FoodItem food;
   final double grams;
 
   double amount(Nutrient nutrient) => food.per100G[nutrient]! * grams / 100;
@@ -90,9 +148,18 @@ class FoodEntry {
 
 class FoodDiary {
   final Map<DateTime, List<FoodEntry>> _entries = {};
+  final List<WeighedRecipe> _recipes = [];
+
+  List<WeighedRecipe> get recipes => List.unmodifiable(_recipes);
+  void saveRecipe(WeighedRecipe recipe) => _recipes.add(recipe);
+  void removeRecipe(WeighedRecipe recipe) => _recipes.remove(recipe);
 
   static bool validPortion(double? grams) =>
       grams != null && grams.isFinite && grams > 0 && grams <= 10000;
+
+  static bool validPortionFor(FoodItem food, double? grams) =>
+      validPortion(grams) &&
+      (food is! WeighedRecipe || grams! <= food.cookedGrams);
 
   List<FoodEntry> entriesFor(DateTime date) =>
       List.unmodifiable(_entries[localCalendarDay(date)] ?? const []);
@@ -123,7 +190,7 @@ class FoodDiary {
     return true;
   }
 
-  void add(DateTime date, CatalogFood food, double grams) {
+  void add(DateTime date, FoodItem food, double grams) {
     final day = localCalendarDay(date);
     final entry = _checkedEntry(food, grams);
     (_entries[day] ??= []).add(entry);
@@ -138,8 +205,8 @@ class FoodDiary {
     return true;
   }
 
-  FoodEntry _checkedEntry(CatalogFood food, double grams) {
-    if (!validPortion(grams)) {
+  FoodEntry _checkedEntry(FoodItem food, double grams) {
+    if (!validPortionFor(food, grams)) {
       throw ArgumentError('Enter a valid amount in grams.');
     }
     return FoodEntry._(food, grams);
