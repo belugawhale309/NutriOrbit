@@ -515,6 +515,46 @@
     ]
   },
   {
+    "fdcId": 173424,
+    "title": "Boiled eggs",
+    "description": "Egg, whole, cooked, hard-boiled",
+    "aliases": [
+      "hard-boiled egg",
+      "cooked egg",
+      "vegavaitha muttai",
+      "முட்டை",
+      "வேகவைத்த முட்டை"
+    ],
+    "per100G": {
+      "carbohydrateG": 1.12,
+      "energyKcal": 155.0,
+      "fatG": 10.61,
+      "fibreG": 0.0,
+      "proteinG": 12.58,
+      "sodiumMg": 124.0
+    },
+    "portions": [
+      {
+        "id": 92498,
+        "amount": 1.0,
+        "unit": "cup, chopped",
+        "grams": 136.0
+      },
+      {
+        "id": 92499,
+        "amount": 1.0,
+        "unit": "tbsp",
+        "grams": 8.5
+      },
+      {
+        "id": 92500,
+        "amount": 1.0,
+        "unit": "large",
+        "grams": 50.0
+      }
+    ]
+  },
+  {
     "fdcId": 173757,
     "title": "Boiled chickpeas",
     "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",

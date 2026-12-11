@@ -121,7 +121,16 @@ void main() {
       final catalog = CatalogFood.decodeCatalog(
         await rootBundle.loadString('assets/sr_legacy_foods.json'),
       );
-      expect(catalog.map((food) => food.id).toSet(), hasLength(23));
+      expect(catalog.map((food) => food.id).toSet(), hasLength(24));
+      final egg = catalog.singleWhere((food) => food.id == 173424);
+      expect(egg.matches('boiled eggs'), isTrue);
+      expect(egg.matches('வேகவைத்த முட்டை'), isTrue);
+      expect(
+        egg.portions.singleWhere((portion) => portion.id == 92500).grams,
+        50,
+      );
+      expect(egg.per100G[Nutrient.energyKcal], 155);
+      expect(egg.per100G[Nutrient.proteinG], 12.58);
       final food = catalog.singleWhere((food) => food.id == 172437);
       expect(food.matches('துவரம் பருப்பு'), isTrue);
       expect(food.matches('RED GRAM'), isTrue);
@@ -130,7 +139,7 @@ void main() {
       expect(food.portions.single.id, 90621);
       expect(food.portions.single.unit, 'cup');
       expect(food.portions.single.grams, 168);
-      expect(catalog.expand((food) => food.portions), hasLength(35));
+      expect(catalog.expand((food) => food.portions), hasLength(38));
 
       final family = FamilyDiary();
       final guest = family.add(

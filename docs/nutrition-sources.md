@@ -1,6 +1,6 @@
 # Nutrition data sources
 
-The starter catalog uses 23 source records from U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy, April 2018. FoodData Central data are published under CC0. The catalog stores FoodData Central IDs, the USDA preparation descriptions and six measures per 100 g. English and Tamil search aliases are editorial metadata. [USDA license](https://fdc.nal.usda.gov/api-guide) · [Source archive](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
+The starter catalog uses 24 source records from U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy, April 2018. FoodData Central data are published under CC0. The catalog stores FoodData Central IDs, the USDA preparation descriptions and six measures per 100 g. English and Tamil search aliases are editorial metadata. [USDA license](https://fdc.nal.usda.gov/api-guide) · [Source archive](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip)
 
 Nutrient entries are estimates for a weighed amount of the specified preparation. Cooking water, oil, salt, brands and recipe changes can affect the result. The commercially prepared breads retain the USDA preparation descriptors. A family recipe needs its own ingredient quantities and cooked yield.
 

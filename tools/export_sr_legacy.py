@@ -29,6 +29,7 @@ FOODS = {
     "172421": ("Boiled lentils", ["lentil", "paruppu", "பருப்பு"]),
     "172231": ("Ground turmeric", ["turmeric", "manjal", "மஞ்சள்"]),
     "172437": ("Boiled pigeon peas", ["red gram", "toor dal", "thuvaram paruppu", "துவரம் பருப்பு"]),
+    "173424": ("Boiled eggs", ["hard-boiled egg", "cooked egg", "vegavaitha muttai", "முட்டை", "வேகவைத்த முட்டை"]),
     "173757": ("Boiled chickpeas", ["garbanzo", "chana", "kondakadalai", "கொண்டைக்கடலை"]),
     "174075": ("Whole-wheat chapati or roti", ["chapathi", "roti", "சப்பாத்தி", "ரொட்டி"]),
     "174076": ("Whole-wheat paratha", ["paratha", "பராத்தா"]),

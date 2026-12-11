@@ -97,3 +97,7 @@ Next: provision per-vault device secrets in Android Keystore and Apple Keychain 
 
 - The public repository uses GitHub Actions as its Pages source. The Pages workflow builds only the Flutter web assets with the `/NutriOrbit/` base path and grants deployment permissions to the deploy job.
 - The public preview is for synthetic use and keeps diary entries in session memory.
+
+## Boiled eggs
+
+- Added the USDA hard-boiled whole egg record (FDC 173424), with English and Tamil search aliases and source weights for a large egg, a tablespoon, and a cup chopped. The catalog now has 24 records and 38 portions.
