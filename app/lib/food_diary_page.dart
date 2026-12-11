@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'food_diary.dart';
+import 'weighed_recipe_dialog.dart';
 
 class FoodDiaryPage extends StatefulWidget {
   const FoodDiaryPage({required this.date, required this.diary, super.key});
@@ -14,7 +15,13 @@ class FoodDiaryPage extends StatefulWidget {
 class _FoodDiaryPageState extends State<FoodDiaryPage> {
   late Future<List<CatalogFood>> _catalog;
   AssetBundle? _bundle;
-  String _query = '';
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   @override
   void didChangeDependencies() {
@@ -34,7 +41,7 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
     return CatalogFood.decodeCatalog(input);
   }
 
-  Future<void> _logPortion(CatalogFood food, {FoodEntry? entry}) async {
+  Future<void> _logPortion(FoodItem food, {FoodEntry? entry}) async {
     final date = widget.date;
     final diary = widget.diary;
     final grams = await showDialog<double>(
@@ -48,6 +55,19 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
       } else {
         diary.editPortion(date, entry, grams);
       }
+    });
+  }
+
+  Future<void> _createRecipe(List<CatalogFood> catalog) async {
+    final diary = widget.diary;
+    final recipe = await showDialog<WeighedRecipe>(
+      context: context,
+      builder: (_) => WeighedRecipeDialog(catalog: catalog),
+    );
+    if (!mounted || recipe == null || widget.diary != diary) return;
+    setState(() {
+      diary.saveRecipe(recipe);
+      _search.clear();
     });
   }
 
@@ -98,7 +118,8 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
 
   @override
   Widget build(BuildContext context) {
-    final entries = widget.diary.entriesFor(widget.date);
+    final diary = widget.diary;
+    final entries = diary.entriesFor(widget.date);
     final previousDay = entries.isEmpty
         ? widget.diary.mostRecentDayBefore(widget.date)
         : null;
@@ -163,7 +184,8 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
           ),
         const SizedBox(height: 24),
         TextField(
-          onChanged: (query) => setState(() => _query = query),
+          controller: _search,
+          onChanged: (_) => setState(() {}),
           decoration: const InputDecoration(
             prefixIcon: Icon(Icons.search),
             labelText: 'Search food in English or Tamil',
@@ -184,17 +206,34 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
               );
             }
             if (!snapshot.hasData) return const LinearProgressIndicator();
-            final foods = snapshot.data!
-                .where((food) => food.matches(_query))
-                .toList();
-            if (foods.isEmpty) return const Text('No matching foods.');
+            final catalog = snapshot.data!;
+            final foods = [
+              ...diary.recipes.where((food) => food.matches(_search.text)),
+              ...catalog.where((food) => food.matches(_search.text)),
+            ];
             return Column(
               children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton.icon(
+                    onPressed: () => _createRecipe(catalog),
+                    icon: const Icon(Icons.receipt_long_outlined),
+                    label: const Text('Create recipe'),
+                  ),
+                ),
+                if (foods.isEmpty) const Text('No matching foods.'),
                 for (final food in foods)
                   ListTile(
                     title: Text(food.title),
                     subtitle: Text(food.description),
-                    trailing: const Icon(Icons.add),
+                    trailing: food is WeighedRecipe
+                        ? IconButton(
+                            tooltip: 'Remove saved recipe ${food.title}',
+                            icon: const Icon(Icons.delete_outline),
+                            onPressed: () =>
+                                setState(() => diary.removeRecipe(food)),
+                          )
+                        : const Icon(Icons.add),
                     onTap: () => _logPortion(food),
                   ),
               ],
@@ -217,7 +256,7 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
 
 class _PortionDialog extends StatefulWidget {
   const _PortionDialog({required this.food, this.initialGrams});
-  final CatalogFood food;
+  final FoodItem food;
   final double? initialGrams;
 
   @override
@@ -253,7 +292,20 @@ class _PortionDialogState extends State<_PortionDialog> {
           children: [
             Text(food.description),
             const SizedBox(height: 8),
-            Text('USDA FoodData Central · SR Legacy (2018) · FDC ${food.id}'),
+            if (food is CatalogFood)
+              Text('USDA FoodData Central · SR Legacy (2018) · FDC ${food.id}')
+            else if (food is WeighedRecipe) ...[
+              const Text(
+                'Ingredient estimates from USDA FoodData Central · SR Legacy (2018)',
+              ),
+              for (final item in food.ingredients)
+                Text(
+                  '${item.food.title} · ${_formatGrams(item.grams)} g · FDC ${item.food.id}',
+                ),
+              const Text(
+                'Estimates assume the listed ingredients are retained.',
+              ),
+            ],
             const SizedBox(height: 8),
             Text(
               '${food.per100G[Nutrient.energyKcal]!.round()} kcal per 100 g. '
@@ -284,8 +336,13 @@ class _PortionDialogState extends State<_PortionDialog> {
                 decimal: true,
               ),
               validator: (input) =>
-                  FoodDiary.validPortion(double.tryParse(input?.trim() ?? ''))
+                  FoodDiary.validPortionFor(
+                    food,
+                    double.tryParse(input?.trim() ?? ''),
+                  )
                   ? null
+                  : food is WeighedRecipe
+                  ? 'Enter more than 0 and up to ${_formatGrams(food.cookedGrams)} g.'
                   : 'Enter an amount greater than 0 and up to 10,000 g.',
             ),
           ],
