@@ -43,6 +43,15 @@ Review branch: [Licensed food catalog PR #3](https://github.com/belugawhale309/N
 - Reproduced the updated JSON byte for byte. Dart format, lockfile enforcement, Flutter analysis, all 14 tests and the release web build passed. Chromium exercised Tamil search, logging 175 g of boiled pigeon peas and editing that entry to the USDA cup weight of 168 g at 320 and 1440 px. Both runs had no layout overflow, failed HTTP responses, page errors or third-party requests.
 - The diff adds no dependencies, permissions, network requests, or persistent storage. Flutter tests and browser validation required loopback socket access. The catalog and household measures are bundled.
 
-Review branch: [Household measures and portion editing](https://github.com/belugawhale309/NutriOrbit/compare/codex/licensed-food-catalog...codex/household-portions).
+Review branch: [Household measures and portion editing PR #4](https://github.com/belugawhale309/NutriOrbit/pull/4).
 
-Next: implement recipe and repeated meal support and review the encrypted storage design before saving sensitive data.
+## Repeat a logged day
+
+- An empty food diary day can copy portions from the most recent earlier day with food entries in the same adult profile. The confirmation shows both dates and all portions. The copy uses independent entries. The model rejects same-day and backward copying, missing sources, and destinations with entries.
+- Dart formatting, Flutter analysis, and all 15 tests passed. The new widget test verifies the source day selection, canceling, confirming, protection against duplicate copying and independent portion edits.
+- The release web build passed. Chromium verified logging a portion on an earlier date and repeating it on a new date at 320 and 1440 px, with no horizontal overflow, failed HTTP responses, page errors or third-party requests.
+- The feature adds no dependencies, permission requests, data transfers or persistent storage.
+
+Review branch: [Repeat a logged day](https://github.com/belugawhale309/NutriOrbit/compare/codex/household-portions...codex/repeat-food-day).
+
+Next: support weighed recipes with sourced ingredients and cooked yield, and review the encrypted storage design before saving sensitive data.
