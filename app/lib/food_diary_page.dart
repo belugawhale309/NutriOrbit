@@ -34,15 +34,21 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
     return CatalogFood.decodeCatalog(input);
   }
 
-  Future<void> _add(CatalogFood food) async {
+  Future<void> _logPortion(CatalogFood food, {FoodEntry? entry}) async {
     final date = widget.date;
     final diary = widget.diary;
     final grams = await showDialog<double>(
       context: context,
-      builder: (_) => _PortionDialog(food: food),
+      builder: (_) => _PortionDialog(food: food, initialGrams: entry?.grams),
     );
     if (!mounted || grams == null) return;
-    setState(() => diary.add(date, food, grams));
+    setState(() {
+      if (entry == null) {
+        diary.add(date, food, grams);
+      } else {
+        diary.editPortion(date, entry, grams);
+      }
+    });
   }
 
   @override
@@ -60,11 +66,21 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
               '${entry.grams.toStringAsFixed(1)} g · '
               '${entry.amount(Nutrient.energyKcal).round()} kcal',
             ),
-            trailing: IconButton(
-              tooltip: 'Remove ${entry.food.title}',
-              icon: const Icon(Icons.delete_outline),
-              onPressed: () =>
-                  setState(() => widget.diary.remove(widget.date, entry)),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  tooltip: 'Edit portion for ${entry.food.title}',
+                  icon: const Icon(Icons.edit_outlined),
+                  onPressed: () => _logPortion(entry.food, entry: entry),
+                ),
+                IconButton(
+                  tooltip: 'Remove ${entry.food.title}',
+                  icon: const Icon(Icons.delete_outline),
+                  onPressed: () =>
+                      setState(() => widget.diary.remove(widget.date, entry)),
+                ),
+              ],
             ),
           ),
         if (entries.isNotEmpty)
@@ -122,7 +138,7 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
                     title: Text(food.title),
                     subtitle: Text(food.description),
                     trailing: const Icon(Icons.add),
-                    onTap: () => _add(food),
+                    onTap: () => _logPortion(food),
                   ),
               ],
             );
@@ -143,8 +159,9 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
 }
 
 class _PortionDialog extends StatefulWidget {
-  const _PortionDialog({required this.food});
+  const _PortionDialog({required this.food, this.initialGrams});
   final CatalogFood food;
+  final double? initialGrams;
 
   @override
   State<_PortionDialog> createState() => _PortionDialogState();
@@ -152,7 +169,12 @@ class _PortionDialog extends StatefulWidget {
 
 class _PortionDialogState extends State<_PortionDialog> {
   final _form = GlobalKey<FormState>();
-  final _grams = TextEditingController();
+  late final _grams = TextEditingController(
+    text: widget.initialGrams == null ? '' : _formatGrams(widget.initialGrams!),
+  );
+
+  String _formatGrams(double grams) =>
+      grams.toString().replaceFirst(RegExp(r'\.0$'), '');
 
   @override
   void dispose() {
@@ -180,6 +202,24 @@ class _PortionDialogState extends State<_PortionDialog> {
               '${food.per100G[Nutrient.energyKcal]!.round()} kcal per 100 g. '
               'Values are for the preparation described above.',
             ),
+            if (food.portions.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              const Text('USDA portion estimates'),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final portion in food.portions)
+                    OutlinedButton(
+                      onPressed: () =>
+                          _grams.text = _formatGrams(portion.grams),
+                      child: Text(
+                        '1 ${portion.unit} · ${_formatGrams(portion.grams)} g',
+                      ),
+                    ),
+                ],
+              ),
+              const Text('Adjust the grams to match your serving.'),
+            ],
             TextFormField(
               controller: _grams,
               decoration: const InputDecoration(labelText: 'Portion in grams'),
@@ -205,7 +245,9 @@ class _PortionDialogState extends State<_PortionDialog> {
               Navigator.pop(context, double.parse(_grams.text.trim()));
             }
           },
-          child: const Text('Log food'),
+          child: Text(
+            widget.initialGrams == null ? 'Log food' : 'Save portion',
+          ),
         ),
       ],
     );

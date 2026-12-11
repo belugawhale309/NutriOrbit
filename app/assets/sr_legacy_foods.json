@@ -16,7 +16,14 @@
       "fibreG": 4.9,
       "proteinG": 11.25,
       "sodiumMg": 409.0
-    }
+    },
+    "portions": [
+      {
+        "id": 89459,
+        "unit": "piece",
+        "grams": 68.0
+      }
+    ]
   },
   {
     "fdcId": 171845,
@@ -33,7 +40,14 @@
       "fibreG": 2.2,
       "proteinG": 9.62,
       "sodiumMg": 465.0
-    }
+    },
+    "portions": [
+      {
+        "id": 89460,
+        "unit": "piece",
+        "grams": 90.0
+      }
+    ]
   },
   {
     "fdcId": 172421,
@@ -51,7 +65,19 @@
       "fibreG": 7.9,
       "proteinG": 9.02,
       "sodiumMg": 2.0
-    }
+    },
+    "portions": [
+      {
+        "id": 90596,
+        "unit": "cup",
+        "grams": 198.0
+      },
+      {
+        "id": 90597,
+        "unit": "tbsp",
+        "grams": 12.3
+      }
+    ]
   },
   {
     "fdcId": 172437,
@@ -70,7 +96,14 @@
       "fibreG": 6.7,
       "proteinG": 6.76,
       "sodiumMg": 5.0
-    }
+    },
+    "portions": [
+      {
+        "id": 90621,
+        "unit": "cup",
+        "grams": 168.0
+      }
+    ]
   },
   {
     "fdcId": 174075,
@@ -89,7 +122,14 @@
       "fibreG": 9.7,
       "proteinG": 7.85,
       "sodiumMg": 298.0
-    }
+    },
+    "portions": [
+      {
+        "id": 93743,
+        "unit": "piece",
+        "grams": 43.0
+      }
+    ]
   },
   {
     "fdcId": 174076,
@@ -106,7 +146,14 @@
       "fibreG": 9.6,
       "proteinG": 6.36,
       "sodiumMg": 452.0
-    }
+    },
+    "portions": [
+      {
+        "id": 93744,
+        "unit": "piece",
+        "grams": 79.0
+      }
+    ]
   },
   {
     "fdcId": 174077,
@@ -123,7 +170,14 @@
       "fibreG": 4.8,
       "proteinG": 10.2,
       "sodiumMg": 467.0
-    }
+    },
+    "portions": [
+      {
+        "id": 93745,
+        "unit": "piece",
+        "grams": 106.0
+      }
+    ]
   },
   {
     "fdcId": 174257,
@@ -141,7 +195,14 @@
       "fibreG": 7.6,
       "proteinG": 7.02,
       "sodiumMg": 2.0
-    }
+    },
+    "portions": [
+      {
+        "id": 94032,
+        "unit": "cup",
+        "grams": 202.0
+      }
+    ]
   },
   {
     "fdcId": 174284,
@@ -159,6 +220,13 @@
       "fibreG": 10.8,
       "proteinG": 23.91,
       "sodiumMg": 7.0
-    }
+    },
+    "portions": [
+      {
+        "id": 94081,
+        "unit": "cup",
+        "grams": 192.0
+      }
+    ]
   }
 ]
