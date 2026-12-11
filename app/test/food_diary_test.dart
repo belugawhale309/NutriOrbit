@@ -31,6 +31,10 @@ void main() {
       expect(food.matches('RED GRAM'), isTrue);
       expect(food.per100G[Nutrient.energyKcal], 121);
       expect(food.per100G[Nutrient.proteinG], 6.76);
+      expect(food.portions.single.id, 90621);
+      expect(food.portions.single.unit, 'cup');
+      expect(food.portions.single.grams, 168);
+      expect(catalog.expand((food) => food.portions), hasLength(10));
 
       final family = FamilyDiary();
       final guest = family.add(
@@ -53,7 +57,18 @@ void main() {
       expect(log.entriesFor(DateTime(2026, 12, 10)), isEmpty);
       expect(() => family.foodDiary(child.id), throwsStateError);
       expect(() => log.add(date, food, double.infinity), throwsArgumentError);
-      log.remove(date, entry);
+      expect(log.editPortion(DateTime(2026, 12, 10), entry, 168), isFalse);
+      expect(
+        family.foodDiary(FamilyDiary.self.id).editPortion(date, entry, 168),
+        isFalse,
+      );
+      expect(() => log.editPortion(date, entry, -1), throwsArgumentError);
+      expect(log.entriesFor(date).single, same(entry));
+      expect(log.editPortion(date, entry, 168), isTrue);
+      expect(log.editPortion(date, entry, 200), isFalse);
+      final updated = log.entriesFor(date).single;
+      expect(updated.amount(Nutrient.energyKcal), closeTo(203.28, 0.001));
+      log.remove(date, updated);
       expect(log.entriesFor(date), isEmpty);
     },
   );
@@ -81,6 +96,28 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, 'Log food'));
       await tester.pumpAndSettle();
       expect(find.text('175.0 g · 212 kcal'), findsOneWidget);
+      await tester.tap(find.byTooltip('Edit portion for Boiled pigeon peas'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<TextFormField>(find.byType(TextFormField))
+            .controller!
+            .text,
+        '175',
+      );
+      await tester.tap(find.text('1 cup · 168 g'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<TextFormField>(find.byType(TextFormField))
+            .controller!
+            .text,
+        '168',
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Save portion'));
+      await tester.pumpAndSettle();
+      expect(find.text('168.0 g · 203 kcal'), findsOneWidget);
+      expect(find.text('175.0 g · 212 kcal'), findsNothing);
       await tester.tap(find.byTooltip('Remove Boiled pigeon peas'));
       await tester.pumpAndSettle();
       expect(find.text('No food logged for this date.'), findsOneWidget);

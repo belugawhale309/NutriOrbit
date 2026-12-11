@@ -10,7 +10,9 @@ Run this command with Python 3.11 or newer to reproduce the shipped catalog from
 python3 tools/export_sr_legacy.py /path/to/sr-legacy.zip app/assets/sr_legacy_foods.json
 ```
 
-The script checks the archive's SHA-256, preserves USDA descriptions, and fails on missing or duplicate nutrients. The app retains the source ID and serving basis at the point of logging.
+The script checks the archive's SHA-256, preserves USDA descriptions, and fails on missing or duplicate nutrients. It also exports the source row ID, household unit and gram weight from `food_portion.csv`. The app retains the source food ID and serving basis at the point of logging.
+
+Household measure buttons fill the gram field with the USDA weight for the selected preparation. The user can adjust the weight before saving. For example, USDA row 90621 assigns 168 g to one cup of boiled pigeon peas without salt, while a cup of the catalog's boiled lentils weighs 198 g. Weighed entries continue to use grams when a catalog food has no household measure.
 
 The Indian Food Composition Tables 2017 require prior written permission for electronic reuse in a product. The starter catalog uses only USDA records. Regional recipe and portion validation remain open. [IFCT rights notice](https://www.nin.res.in/ebooks/IFCT2017_16122024.pdf)
 

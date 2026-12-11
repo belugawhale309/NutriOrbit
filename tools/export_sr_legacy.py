@@ -6,6 +6,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 import zipfile
 
@@ -59,6 +60,24 @@ def export(archive_path):
                 if name in amounts[food_id]:
                     raise ValueError(f"Duplicate nutrient {name} for FDC {food_id}")
                 amounts[food_id][name] = float(row["amount"])
+        portions = {food_id: [] for food_id in FOODS}
+        for row in csv_rows(archive, "food_portion.csv"):
+            food_id = row["fdc_id"]
+            if food_id not in portions:
+                continue
+            # SR Legacy uses the modifier column for these household units.
+            label = row["modifier"]
+            grams = float(row["gram_weight"])
+            if (row["amount"] != "1" or row["measure_unit_id"] != "9999"
+                    or row["portion_description"] or row["footnote"]
+                    or label not in {"cup", "tbsp", "piece"}
+                    or not math.isfinite(grams) or not 0 < grams <= 10000):
+                raise ValueError(f"Review portion {row['id']} for FDC {food_id}")
+            portions[food_id].append({
+                "id": int(row["id"]),
+                "unit": label,
+                "grams": grams,
+            })
 
     rows = []
     for food_id, (title, aliases) in FOODS.items():
@@ -70,6 +89,7 @@ def export(archive_path):
             "description": descriptions[food_id],
             "aliases": aliases,
             "per100G": dict(sorted(amounts[food_id].items())),
+            "portions": portions[food_id],
         })
     return rows
 

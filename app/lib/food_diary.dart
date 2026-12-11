@@ -15,6 +15,14 @@ enum Nutrient {
   final String unit;
 }
 
+class FoodPortion {
+  const FoodPortion._(this.id, this.unit, this.grams);
+
+  final int id;
+  final String unit;
+  final double grams;
+}
+
 class CatalogFood {
   CatalogFood._(
     this.id,
@@ -22,6 +30,7 @@ class CatalogFood {
     this.description,
     this.aliases,
     this.per100G,
+    this.portions,
   );
 
   final int id;
@@ -29,6 +38,7 @@ class CatalogFood {
   final String description;
   final List<String> aliases;
   final Map<Nutrient, double> per100G;
+  final List<FoodPortion> portions;
 
   static List<CatalogFood> decodeCatalog(String input) {
     final rows = (jsonDecode(input) as List).cast<Map<String, dynamic>>();
@@ -44,6 +54,20 @@ class CatalogFood {
             for (final nutrient in Nutrient.values)
               nutrient: (values[nutrient.name] as num).toDouble(),
           }),
+          List.unmodifiable(
+            ((row['portions'] as List?) ?? const []).map((portion) {
+              final data = portion as Map<String, dynamic>;
+              final grams = (data['grams'] as num).toDouble();
+              if (!FoodDiary.validPortion(grams)) {
+                throw const FormatException('Invalid catalog portion weight.');
+              }
+              return FoodPortion._(
+                data['id'] as int,
+                data['unit'] as String,
+                grams,
+              );
+            }),
+          ),
         );
       }),
     );
@@ -74,11 +98,25 @@ class FoodDiary {
       List.unmodifiable(_entries[localCalendarDay(date)] ?? const []);
 
   void add(DateTime date, CatalogFood food, double grams) {
+    final day = localCalendarDay(date);
+    final entry = _checkedEntry(food, grams);
+    (_entries[day] ??= []).add(entry);
+  }
+
+  bool editPortion(DateTime date, FoodEntry entry, double grams) {
+    final entries = _entries[localCalendarDay(date)];
+    if (entries == null) return false;
+    final index = entries.indexOf(entry);
+    if (index == -1) return false;
+    entries[index] = _checkedEntry(entry.food, grams);
+    return true;
+  }
+
+  FoodEntry _checkedEntry(CatalogFood food, double grams) {
     if (!validPortion(grams)) {
       throw ArgumentError('Enter a valid amount in grams.');
     }
-    final day = localCalendarDay(date);
-    (_entries[day] ??= []).add(FoodEntry._(food, grams));
+    return FoodEntry._(food, grams);
   }
 
   void remove(DateTime date, FoodEntry entry) {

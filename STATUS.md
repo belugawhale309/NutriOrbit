@@ -36,4 +36,13 @@ Review branch: [Family wellness PR #2](https://github.com/belugawhale309/NutriOr
 
 Review branch: [Licensed food catalog PR #3](https://github.com/belugawhale309/NutriOrbit/pull/3)
 
-Next: add encrypted persistence for the existing flows and complete recipe and portion support before expanding the catalog.
+## Household measures and portion editing
+
+- Verified ten preparation-specific household measures in the pinned USDA SR Legacy archive. The catalog preserves USDA portion row IDs and gram weights. A measure fills the gram field and can be adjusted before saving.
+- Added in-place portion editing with recalculated totals. Model checks reject stale, wrong-date and wrong-profile edits. A failed or canceled edit leaves the entry intact.
+- Reproduced the updated JSON byte for byte. Dart format, lockfile enforcement, Flutter analysis, all 14 tests and the release web build passed. Chromium exercised Tamil search, logging 175 g of boiled pigeon peas and editing that entry to the USDA cup weight of 168 g at 320 and 1440 px. Both runs had no layout overflow, failed HTTP responses, page errors or third-party requests.
+- The diff adds no dependencies, permissions, network requests, or persistent storage. Flutter tests and browser validation required loopback socket access. The catalog and household measures are bundled.
+
+Review branch: [Household measures and portion editing](https://github.com/belugawhale309/NutriOrbit/compare/codex/licensed-food-catalog...codex/household-portions).
+
+Next: implement recipe and repeated meal support and review the encrypted storage design before saving sensitive data.
