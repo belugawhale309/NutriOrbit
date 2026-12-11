@@ -97,6 +97,32 @@ class FoodDiary {
   List<FoodEntry> entriesFor(DateTime date) =>
       List.unmodifiable(_entries[localCalendarDay(date)] ?? const []);
 
+  DateTime? mostRecentDayBefore(DateTime date) {
+    final target = localCalendarDay(date);
+    DateTime? latest;
+    for (final day in _entries.keys) {
+      if (day.isBefore(target) && (latest == null || day.isAfter(latest))) {
+        latest = day;
+      }
+    }
+    return latest;
+  }
+
+  bool repeatDay(DateTime sourceDate, DateTime targetDate) {
+    final source = localCalendarDay(sourceDate);
+    final target = localCalendarDay(targetDate);
+    final entries = _entries[source];
+    if (!source.isBefore(target) ||
+        entries == null ||
+        _entries.containsKey(target)) {
+      return false;
+    }
+    _entries[target] = [
+      for (final entry in entries) FoodEntry._(entry.food, entry.grams),
+    ];
+    return true;
+  }
+
   void add(DateTime date, CatalogFood food, double grams) {
     final day = localCalendarDay(date);
     final entry = _checkedEntry(food, grams);

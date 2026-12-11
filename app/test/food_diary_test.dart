@@ -1,9 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nutri_orbit/family_diary.dart';
 import 'package:nutri_orbit/food_diary.dart';
+import 'package:nutri_orbit/food_diary_page.dart';
 import 'package:nutri_orbit/main.dart';
 
 class _CatalogBundle extends CachingAssetBundle {
@@ -18,6 +21,62 @@ class _CatalogBundle extends CachingAssetBundle {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets(
+    'repeat previews an earlier day and copies independent portions once',
+    (tester) async {
+      final catalog = await tester.runAsync(
+        () => rootBundle.load('assets/sr_legacy_foods.json'),
+      );
+      final foods = CatalogFood.decodeCatalog(
+        utf8.decode(
+          catalog!.buffer.asUint8List(
+            catalog.offsetInBytes,
+            catalog.lengthInBytes,
+          ),
+        ),
+      );
+      final food = foods.singleWhere((food) => food.id == 172437);
+      final diary = FoodDiary();
+      final source = DateTime(2026, 11, 1, 23);
+      final target = DateTime(2026, 11, 3, 12);
+      diary.add(DateTime(2026, 10, 30), food, 10);
+      diary.add(source, food, 168);
+      diary.add(target.add(const Duration(days: 1)), food, 30);
+      expect(diary.mostRecentDayBefore(target), DateTime(2026, 11, 1));
+      expect(diary.repeatDay(source, source), isFalse);
+      expect(diary.repeatDay(target, source), isFalse);
+      await tester.pumpWidget(
+        DefaultAssetBundle(
+          bundle: _CatalogBundle(catalog),
+          child: MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: FoodDiaryPage(date: target, diary: diary),
+              ),
+            ),
+          ),
+        ),
+      );
+      final repeat = find.text('Repeat last logged day');
+      await tester.tap(repeat);
+      await tester.pumpAndSettle();
+      expect(find.text('Boiled pigeon peas · 168.0 g'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(diary.entriesFor(target), isEmpty);
+      await tester.tap(repeat);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Copy entries'));
+      await tester.pumpAndSettle();
+      expect(repeat, findsNothing);
+      expect(find.text('168.0 g · 203 kcal'), findsOneWidget);
+      expect(diary.repeatDay(source, target), isFalse);
+      final copied = diary.entriesFor(target).single;
+      expect(diary.editPortion(target, copied, 100), isTrue);
+      expect(diary.entriesFor(source).single.grams, 168);
+    },
+  );
 
   test(
     'USDA records scale by portion and stay in their profile and date',

@@ -51,14 +51,71 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
     });
   }
 
+  Future<void> _repeatDay(DateTime source) async {
+    final date = widget.date;
+    final diary = widget.diary;
+    final localizations = MaterialLocalizations.of(context);
+    final sourceLabel = localizations.formatMediumDate(source);
+    final targetLabel = localizations.formatMediumDate(date);
+    final entries = diary.entriesFor(source);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        scrollable: true,
+        title: Text('Repeat food from $sourceLabel?'),
+        content: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Copy these portions to $targetLabel. You can edit them after copying.',
+            ),
+            const SizedBox(height: 12),
+            for (final entry in entries)
+              Text('${entry.food.title} · ${entry.grams} g'),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Copy entries'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted ||
+        confirmed != true ||
+        widget.diary != diary ||
+        widget.date != date) {
+      return;
+    }
+    setState(() => diary.repeatDay(source, date));
+  }
+
   @override
   Widget build(BuildContext context) {
     final entries = widget.diary.entriesFor(widget.date);
+    final previousDay = entries.isEmpty
+        ? widget.diary.mostRecentDayBefore(widget.date)
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text('Meal entries', style: Theme.of(context).textTheme.titleLarge),
         if (entries.isEmpty) const Text('No food logged for this date.'),
+        if (previousDay != null)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton.icon(
+              onPressed: () => _repeatDay(previousDay),
+              icon: const Icon(Icons.history),
+              label: const Text('Repeat last logged day'),
+            ),
+          ),
         for (final entry in entries)
           ListTile(
             title: Text(entry.food.title),
